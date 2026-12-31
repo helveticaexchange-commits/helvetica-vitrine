@@ -80,6 +80,15 @@ jamais plus de 27 s sans eux.
 | Fêtes juives | `roch` · `kippour` · `soukkot` · `hanoucca` (8 jours) · `pourim` · `pessah` · `chavouot` — elles commencent la veille au coucher du soleil (calculé pour Genève) |
 | Fêtes musulmanes | `ramadan` (début) · `fitr` · `adha` · `hegire` · `mawlid` — dates Umm al-Qura : l'annonce locale peut différer d'un jour, donc ni date ni décompte ; l'Aïd n'est souhaité qu'à partir du jour même |
 
+**Vérification indépendante (31.12.2026, v4.3.1).** Les dates calculées par la page pour 2027–2050 ont été comparées,
+fête par fête, à des bibliothèques de calendrier indépendantes : Pâques, Ascension, Pentecôte (dateutil) ; fêtes
+juives (pyluach) ; fêtes musulmanes (table officielle Umm al-Qura, hijridate, plus le calcul direct de la règle) ;
+Norouz, Yalda, Tchaharchanbé-Souri, Sizdah Bedar (jdatetime, convertdate, ephem) ; jours fériés genevois (holidays).
+629 dates, aucun écart. Cette comparaison a fait corriger 41 dates musulmanes (toutes à partir de 2030) que la
+première table, tirée d'ICU, donnait un jour trop tard. Limites : les tables juives et musulmanes s'arrêtent fin
+2050 (les autres fêtes sont calculées sans limite) ; l'instant de Norouz est exact pour 2027, à moins d'une minute
+ensuite ; tout suit l'horloge du lecteur.
+
 Éteindre une fête : `fetesOff: ['mawlid','peres']` dans le bloc `CFG` de `v4/index.html`.
 Tout couper : `fetes: 'off'` (ou `?fete=off` dans l'URL du lecteur).
 Norouz : l'heure officielle iranienne n'est connue que pour 2027 (21:24:43 à Genève). Pour 2028–2035 la table
