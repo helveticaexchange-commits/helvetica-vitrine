@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=576,initial-scale=1,user-scalable=no">
 <meta name="robots" content="noindex">
-<title>HELVETICA EXCHANGE · Vitrine LED v4</title>
+<title>HELVETICA EXCHANGE · Vitrine LED v4.3</title>
 <style>
 /* ═══════════════════════════════════════════════════════════════
    HELVETICA EXCHANGE · VITRINE LED v4 « HORLOGERIE » · 08.10.2026
@@ -314,6 +314,228 @@ footer{position:absolute;left:110px;right:110px;bottom:118px;z-index:6;text-alig
 body.held .dot{background:transparent;border:3px solid #e8c078;box-shadow:none;animation:none}
 body.nodata .dot{display:none}
 .vsv{color:#c9963e;font-variant:small-caps;letter-spacing:.1em}
+
+/* ═══════════════════════════════════════════════════════════════
+   CALENDRIER DES FÊTES · v4.3 · 31.12.2026
+   Chaque fête s'allume un ou deux jours avant et s'éteint seule : hors de ces fenêtres, rien
+   de ce bloc n'apparaît, sauf la page « bijoux », permanente. Un seul décor pour toute l'année :
+   la rade de nuit et le marbre de la maison. Le texte, l'année, la date et le compte à rebours
+   sont vivants, posés par-dessus la photo. Sur l'écran LED : opacité seule, comme le reste.
+   ═══════════════════════════════════════════════════════════════ */
+@font-face{font-family:'Playfair Display';font-weight:500;font-style:italic;font-display:swap;
+  src:url('fonts/playfair-display-latin-500-italic.woff2') format('woff2')}
+@font-face{font-family:'HX Arabe';font-weight:700;font-style:normal;font-display:swap;
+  src:url('fonts/amiri-arabic-700-normal.woff2') format('woff2')}
+@font-face{font-family:'HX Hebreu';font-weight:700;font-style:normal;font-display:swap;
+  src:url('fonts/frank-ruhl-libre-hebrew-700-normal.woff2') format('woff2')}
+/* guirlande : festons sous le filet du cadre (Noël, Nouvel An) */
+#guirl{position:absolute;left:0;top:0;width:2100px;height:130px;z-index:61;pointer-events:none;display:none}
+body.guirl #guirl{display:block}
+#guirl svg{position:absolute;left:0;top:0;width:2100px;height:130px}
+.gl{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#9c6c28}
+.gl b{position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:#fff3cf;
+  box-shadow:0 0 16px 5px rgba(255,205,100,.7)}
+.gl.b b{background:#ffd27a;box-shadow:0 0 16px 5px rgba(255,170,70,.7)}
+.gl.g1 b{animation:glt 3.6s ease-in-out infinite}
+.gl.g2 b{animation:glt 3.6s ease-in-out infinite 1.2s}
+.gl.g3 b{animation:glt 3.6s ease-in-out infinite 2.4s}
+@keyframes glt{0%,100%{opacity:1}50%{opacity:.12}}
+/* l'emblème de la fête, posé sur le filet d'entête (étoile, rosace, croissant, œuf, cœur, croix) */
+#etoile{position:absolute;left:1050px;top:409px;width:0;height:0;z-index:6;pointer-events:none;display:none}
+body.embl #etoile{display:block}
+#etoile svg{position:absolute;left:-42px;top:-42px;width:84px;height:84px;overflow:visible;
+  filter:drop-shadow(0 0 14px rgba(255,200,80,.9));animation:etp 5.5s ease-in-out infinite}
+@keyframes etp{0%,100%{opacity:1}50%{opacity:.7}}
+body.gpon #etoile{opacity:0;transition:opacity 1s ease}
+/* le feu d'or : il reste à l'intérieur du cadre */
+#fw{position:absolute;left:54px;top:54px;width:1992px;height:1992px;z-index:10;pointer-events:none;display:none}
+
+/* ── pages plein écran : affiche de fête · récit en photos · bijoux · film ── */
+#sc-affiche,.rc,#sc-film{position:absolute;left:0;top:0;width:2100px;height:2100px;z-index:8;opacity:0;
+  transition:opacity 1.1s ease;pointer-events:none;background:#120a03;overflow:hidden}
+#sc-affiche.on,.rc.on,#sc-film.on{opacity:1}
+#sc-film{background-size:cover;background-position:center}
+#fl-v{position:absolute;left:0;top:0;width:2100px;height:2100px;object-fit:cover;background:#120a03}
+
+/* ── AFFICHE DE FÊTE : la photo dans le décor maison ; sans photo, une nuit sobre ── */
+#sc-affiche{background:
+  radial-gradient(1500px 900px at 50% 60%, rgba(255,190,90,.10), rgba(255,190,90,0) 70%),
+  linear-gradient(180deg,#070b1a 0%,#0c1226 38%,#15100a 62%,#070503 100%)}
+#af-im{position:absolute;left:0;top:0;width:2100px;height:2100px;background-size:cover;background-position:center;opacity:0;
+  transition:opacity 1.2s ease}
+#af-im.ok{opacity:1}
+#sc-affiche.kb #af-im{animation:afkb 14s ease-out both}
+@keyframes afkb{0%{transform:scale(1.045)}100%{transform:scale(1)}}
+/* le regard va à la nature morte : le Jet d'eau et les bords s'effacent d'un tiers */
+.af-vig{position:absolute;left:0;top:0;width:2100px;height:2100px;background:
+  radial-gradient(ellipse 300px 560px at 86.3% 38%,rgba(3,6,14,.42) 0%,rgba(3,6,14,.38) 50%,rgba(3,6,14,0) 100%),
+  radial-gradient(ellipse 1120px 780px at 50% 60%,rgba(3,6,14,0) 52%,rgba(3,6,14,.38) 100%)}
+.af-haut{position:absolute;left:0;right:0;top:0;height:1000px;
+  background:linear-gradient(180deg,rgba(3,6,16,.86) 0%,rgba(3,6,16,.6) 30%,rgba(3,6,16,.24) 62%,rgba(3,6,16,0) 100%)}
+.af-bas{position:absolute;left:0;right:0;bottom:0;height:760px;
+  background:linear-gradient(0deg,rgba(5,4,3,.96) 0%,rgba(5,4,3,.84) 34%,rgba(5,4,3,.4) 68%,rgba(5,4,3,0) 100%)}
+#af-top{position:absolute;left:110px;right:110px;top:146px;text-align:center}
+#af-k{display:inline-block;font-size:50px;line-height:1.3;letter-spacing:.26em;color:#f0dca8;font-family:Georgia,serif;text-transform:uppercase;
+  white-space:nowrap;min-height:58px;margin-bottom:14px;text-shadow:0 2px 16px rgba(0,0,0,.8)}
+.or{background:linear-gradient(180deg,#fff6d8 10%,#ffd76a 44%,#d99b32 68%,#ffe9a8 92%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+#af-o{display:none;font-size:176px;line-height:1.5;font-weight:700;white-space:nowrap;padding:0 30px;
+  filter:drop-shadow(0 6px 26px rgba(0,0,0,.6))}
+#af-o.fa,#af-o.ar,#nt-f1.fa,#nt-f1.ar{font-family:'HX Arabe','Noto Naskh Arabic','Geeza Pro','Droid Arabic Naskh',serif;direction:rtl;letter-spacing:0}
+#af-o.he,#nt-f1.he{font-family:'HX Hebreu','Frank Ruhl Libre','Times New Roman',serif;direction:rtl;letter-spacing:.02em;line-height:1.3}
+#sc-affiche.natif #af-o{display:inline-block}
+#af-h{display:inline-block;font-size:214px;line-height:1.22;font-weight:500;font-style:italic;letter-spacing:.01em;white-space:nowrap;
+  padding:0 34px;filter:drop-shadow(0 6px 26px rgba(0,0,0,.6))}
+#af-h.num{font-style:normal;font-weight:600;font-size:330px;line-height:1.02;letter-spacing:.05em}
+#sc-affiche.natif #af-h{font-size:78px;line-height:1.3;letter-spacing:.02em}
+#af-e{display:inline-block;font-size:80px;line-height:1.25;font-weight:500;font-style:italic;color:#fff0c0;letter-spacing:.03em;white-space:nowrap;
+  text-shadow:0 3px 20px rgba(0,0,0,.85)}
+#sc-affiche.natif #af-e{display:none}
+#sc-affiche.natif.deux #af-e{display:inline-block;font-size:70px;line-height:1.2}
+#af-q{display:grid;margin-top:26px;font-size:46px;line-height:1.3;letter-spacing:.22em;color:#ffe2a0;font-family:Georgia,serif;
+  min-height:60px;text-shadow:0 2px 16px rgba(0,0,0,.85)}
+#af-q i{grid-area:1/1;font-style:normal;white-space:nowrap;transition:opacity 1s ease}
+#af-q.bi i{text-transform:uppercase}
+#af-q.bi .l2{opacity:0}
+body.en #af-q.bi .l1{opacity:0}
+body.en #af-q.bi .l2{opacity:1}
+#af-q.lg{font-size:62px;letter-spacing:.02em;font-family:'Playfair Display','HX Arabe',Georgia,serif;min-height:84px}
+#af-q.lg i{opacity:0;transition:opacity .5s ease}
+#af-q.lg i.on{opacity:1;transition:opacity .7s ease .5s}
+#af-q.lg i[dir=rtl]{letter-spacing:0;font-size:1.14em;line-height:1.2}
+/* compte à rebours : tuiles de verre */
+.cdg{position:absolute;left:0;right:0;bottom:262px;display:none;justify-content:center;align-items:stretch}
+#sc-affiche.cdon .cdg{display:flex}
+.cdu{width:306px;margin:0 13px;padding:18px 0 16px;border-radius:24px;border:2.5px solid rgba(232,196,120,.66);text-align:center;
+  background:linear-gradient(180deg,rgba(52,35,14,.88),rgba(12,8,5,.94));
+  box-shadow:0 0 0 1.5px rgba(255,214,106,.16) inset,0 18px 50px rgba(0,0,0,.45),0 0 44px rgba(255,190,80,.14);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.cdu b{display:flex;justify-content:center;align-items:baseline;font-size:150px;line-height:1;height:150px;font-weight:600}
+.cdu b .g,#nt-cd .g,#nt-cd .odp{background:linear-gradient(180deg,#fff6d8 8%,#ffd76a 45%,#d99b32 70%,#ffe9a8 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.cdu>span{display:grid;margin-top:8px;font-size:40px;letter-spacing:.1em;color:#f0dca8;font-family:Georgia,serif;text-transform:uppercase;height:50px}
+.cdu>span i{grid-area:1/1;font-style:normal;transition:opacity 1s ease;white-space:nowrap}
+.cdu>span .l2{opacity:0}
+body.en .cdu>span .l1{opacity:0}
+body.en .cdu>span .l2{opacity:1}
+.cdg.j0 .cj{display:none}
+.cdg.j0 .cdu{width:384px}
+.cdg.j0 .cdu b{font-size:164px;height:164px}
+.cdg.j0 .cdu>span{font-size:46px;letter-spacing:.18em;height:56px}
+/* avec le compte à rebours, la signature se resserre : les tuiles se posent sous l'arête du comptoir, sans toucher la nature morte */
+#sc-affiche.cdon .sig{bottom:90px}
+#sc-affiche.cdon .sg-w{font-size:80px}
+#sc-affiche.cdon .sg-s{margin-top:10px}
+/* la médaille de la maison, sertie dans le comptoir, puis la signature */
+#af-crest{position:absolute;left:50%;bottom:330px;width:236px;height:236px;margin-left:-118px;
+  background:url('assets/logo.png') center/contain no-repeat;filter:drop-shadow(0 10px 30px rgba(0,0,0,.7))}
+#sc-affiche.cdon #af-crest{display:none}
+.sig{position:absolute;left:110px;right:110px;bottom:116px;text-align:center}
+.sg-w{font-size:94px;line-height:1.05;font-weight:500;letter-spacing:.05em;white-space:nowrap}
+.sg-s{margin-top:18px;font-size:40px;letter-spacing:.42em;color:#ffe2a0;font-family:Georgia,serif;white-space:nowrap;
+  text-shadow:0 2px 14px rgba(0,0,0,.85)}
+
+/* ── RÉCIT EN PHOTOS (fête en cours) et page BIJOUX (permanente) : un même lecteur ── */
+.rc-imgs img{position:absolute;left:0;top:0;width:2100px;height:2100px;opacity:0;transition:opacity 1.3s ease}
+.rc-imgs img.on{opacity:1}
+.rc-imgs img.kb{animation:cdkb 7s ease-out both}
+@keyframes cdkb{0%{transform:scale(1)}100%{transform:scale(1.07)}}
+.rc-scrim{position:absolute;left:0;right:0;bottom:0;height:1300px;
+  background:linear-gradient(0deg,rgba(16,8,2,.96) 0%,rgba(16,8,2,.84) 30%,rgba(16,8,2,.4) 66%,rgba(16,8,2,0) 100%)}
+.rc-l{position:absolute;left:130px;right:130px;bottom:300px;text-align:center;font-size:136px;line-height:1.2;color:#fff0c0;
+  opacity:0;text-shadow:0 4px 26px rgba(0,0,0,.85),0 0 50px rgba(255,200,80,.3)}
+.rc-or,.rc-f1{font-weight:600;
+  background:linear-gradient(180deg,#fff6d8 12%,#ffd76a 46%,#d99b32 70%,#ffe9a8 92%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;
+  filter:drop-shadow(0 4px 22px rgba(0,0,0,.8))}
+.rc-or{font-size:184px;bottom:270px}
+.rc-et{font-size:168px;letter-spacing:.04em;bottom:280px}
+.rc-fin{position:absolute;left:110px;right:110px;bottom:185px;text-align:center;opacity:0}
+.rc-f1{font-size:128px;line-height:1.2}
+.rc-f2{margin-top:26px;font-size:66px;letter-spacing:.1em;color:#ffe2a0;text-shadow:0 3px 20px rgba(0,0,0,.85)}
+.rc-f3{margin-top:44px;font-size:44px;letter-spacing:.26em;color:#e8c078;font-family:Georgia,serif;text-shadow:0 2px 14px rgba(0,0,0,.85)}
+/* récit tourné dans le décor maison : la fin tient sous l'arête du comptoir, l'objet reste entier */
+.rc.bas .rc-scrim{height:960px;background:linear-gradient(0deg,rgba(5,4,3,.96) 0%,rgba(5,4,3,.88) 32%,rgba(5,4,3,.44) 66%,rgba(5,4,3,0) 100%)}
+.rc.bas .rc-fin{bottom:150px}
+.rc.bas .rc-f1{font-size:104px;white-space:nowrap}
+.rc.bas .rc-f2{margin-top:18px}
+.rc.bas .rc-f3{margin-top:30px;font-size:46px;color:#f0dca8}
+/* bijoux : le sujet reste écrit en haut pendant tout le récit ; la fin porte l'offre et l'échelle des carats */
+.rc-top{position:absolute;left:0;right:0;top:150px;text-align:center;font-size:44px;letter-spacing:.36em;color:#ffe2a0;
+  font-family:Georgia,serif;text-shadow:0 2px 16px rgba(0,0,0,.9)}
+.rc-hautb{position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(180deg,rgba(4,5,10,.88) 0%,rgba(4,5,10,.6) 40%,rgba(4,5,10,0) 100%)}
+#sc-bijoux .rc-scrim{height:800px;
+  background:linear-gradient(0deg,rgba(8,5,2,.97) 0%,rgba(8,5,2,.9) 42%,rgba(8,5,2,.45) 74%,rgba(8,5,2,0) 100%)}
+.bj-titre{position:absolute;left:110px;right:110px;top:226px;text-align:center;opacity:0}
+.bj-titre .rc-f1{font-size:140px;line-height:1.13;font-style:italic;font-weight:500}
+.bj-titre .rc-f2{margin-top:18px;font-size:60px;letter-spacing:.04em;font-style:italic}
+#sc-bijoux .rc-fin{bottom:106px}
+.kts{display:flex;justify-content:center}
+.kt{position:relative;width:228px;margin:0 9px;padding:22px 0 20px;border-radius:22px;border:2.5px solid rgba(255,214,106,.5);
+  background:rgba(22,11,3,.66);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);overflow:hidden}
+.kt i{position:absolute;left:0;top:0;right:0;bottom:0;opacity:0;border-radius:19px;
+  background:linear-gradient(180deg,rgba(255,226,150,.38),rgba(255,190,80,.10));box-shadow:0 0 0 3px rgba(255,232,170,.95) inset;
+  animation:none}
+.rc.va .kt i{animation:kts 7s linear 1}      /* part quand la fin s'affiche : un passage, de 8 à 24 carats, une seconde par titre */
+.kt b{position:relative;display:block;font-size:112px;line-height:1;font-weight:600;color:#fff0c0;text-shadow:0 0 26px rgba(255,200,80,.5)}
+.kt b small{font-size:46px;font-weight:500;letter-spacing:.04em;margin-left:8px;color:#ffd76a}
+.kt span{position:relative;display:block;margin-top:8px;font-size:46px;letter-spacing:.03em;color:#f0dca8;font-family:Georgia,serif}
+.rc.va .kt:nth-child(1) i{animation-delay:.9s}
+.rc.va .kt:nth-child(2) i{animation-delay:1.9s}
+.rc.va .kt:nth-child(3) i{animation-delay:2.9s}
+.rc.va .kt:nth-child(4) i{animation-delay:3.9s}
+.rc.va .kt:nth-child(5) i{animation-delay:4.9s}
+.rc.va .kt:nth-child(6) i{animation-delay:5.9s}
+.rc.va .kt:nth-child(7) i{animation-delay:6.9s}
+@keyframes kts{0%{opacity:0}3%{opacity:1}15%{opacity:1}20%{opacity:0}100%{opacity:0}}
+#sc-bijoux .rc-f3{margin-top:34px;font-size:52px;letter-spacing:.15em;color:#ffe2a0}
+.bj-or{margin-top:14px;font-size:46px;letter-spacing:.14em;color:#ffd76a;font-family:Georgia,serif;min-height:48px;
+  text-shadow:0 2px 14px rgba(0,0,0,.85)}
+
+/* ── NUIT et AUBE ordinaires : le texte se tient au-dessus des lingots du décor (« COURS EN DIRECT » et « OUVERTURE »
+      passaient derrière le grand lingot), et le pied de page s'arrête avant le QR ── */
+#nt-logo{top:100px;width:300px;height:300px}
+.nt-t{padding-top:428px}
+.nt-v{margin-top:18px;font-size:290px}
+.nt-u{margin-top:18px}
+#nt-open{margin-top:20px}
+.nt-s,.nt-ad{left:120px;right:470px}
+.nt-ad{letter-spacing:.16em}
+
+/* ── NUIT, pendant une fête : compte à rebours géant, puis la grande annonce — dans le décor maison.
+      En haut, la rade : c'est là qu'éclate le feu d'or. En bas, le marbre noir : c'est là que se lisent les chiffres,
+      puis l'année nouvelle, au même endroit. (Le décor habituel de la nuit, lingots et pièces, reprend ensuite.) ── */
+#nt-cd{display:none}
+#nt-fd{position:absolute;left:0;top:0;width:2100px;height:2100px;z-index:-1;display:none;
+  background-color:#04060b;background-size:cover;background-position:center;background-repeat:no-repeat}
+#nt-fd:after{content:'';position:absolute;left:0;top:0;right:0;bottom:0;
+  background:linear-gradient(180deg,rgba(3,5,10,.70) 0%,rgba(3,5,10,.46) 24%,rgba(3,5,10,.18) 46%,rgba(3,5,10,.22) 58%,rgba(3,5,10,.60) 68%,rgba(3,5,10,.72) 100%)}
+#sc-night.cd #nt-fd,#sc-night.rev #nt-fd{display:block}
+#sc-night.cd #nt-scrim,#sc-night.rev #nt-scrim,#sc-night.cd .nt-s,#sc-night.rev .nt-s,
+#sc-night.cd.on #nt-qr,#sc-night.rev.on #nt-qr,#sc-night.cd .qr-cap,#sc-night.rev .qr-cap{display:none}
+#sc-night.cd #nt-logo,#sc-night.rev #nt-logo{top:112px;width:300px;height:300px}
+#sc-night.cd .nt-t,#sc-night.rev .nt-t{position:absolute;left:0;right:0;top:446px;padding-top:0;color:#e9d5a0}
+#sc-night.cd #nt-val,#sc-night.cd #nt-ar{display:none}
+#sc-night.cd #nt-cd{display:inline-flex;align-items:baseline;justify-content:center}
+#nt-cd .odp{width:.3em}
+#sc-night.cd .nt-v{position:absolute;left:0;right:0;top:1273px;margin-top:0;font-size:450px}
+#sc-night.cd.m60 .nt-v{top:1200px;font-size:580px}
+#sc-night.cd.s60 .nt-v{top:1132px;font-size:760px}
+#sc-night.cd .nt-u,#sc-night.rev .nt-u{position:absolute;left:0;right:0;top:1786px;margin-top:0;font-size:52px;letter-spacing:.34em;color:#e9d5a0}
+#sc-night.cd.s60 .nt-u{top:1886px}
+#sc-night.cd .nt-ad,#sc-night.rev .nt-ad{left:0;right:0;bottom:122px;font-size:40px;letter-spacing:.2em;color:#dcc592}
+#sc-night.cd.s60 .nt-ad{display:none}
+#nt-fete{display:none}
+#sc-night.rev .nt-v{display:none}
+#sc-night.rev #nt-fete{display:block}
+#sc-night.rev #nt-fete>div:first-child{position:absolute;left:0;right:0;top:560px}
+#nt-f1{display:inline-block;font-size:200px;line-height:1.25;font-weight:500;font-style:italic;white-space:nowrap;padding:0 30px}
+#nt-f1.fa,#nt-f1.ar,#nt-f1.he{font-style:normal;font-weight:700;line-height:1.5}
+#nt-f2{position:absolute;left:0;right:0;top:1204px;font-size:560px;line-height:1;font-weight:600;letter-spacing:.05em}
+#nt-f2:empty{display:none}
+#sc-night.rev.sans2 #nt-fete>div:first-child{top:1330px}      /* pas d'année à écrire : le vœu descend sur le marbre */
+#sc-night.rev.sans2 #nt-f1{font-size:290px}
+body.nodata #sc-night.cd .nt-v,body.nodata #sc-night.cd .nt-u,body.nodata #sc-night.rev .nt-u{visibility:visible}
 </style>
 </head>
 <body>
@@ -344,6 +566,7 @@ body.nodata .dot{display:none}
     <div class="timebox" id="timebox"><div id="clk">--:--</div><div id="dte"></div></div>
   </header>
   <div class="hrule"></div>
+  <div id="etoile"><svg viewBox="0 0 84 84"><path d="M42 0L47 37L84 42L47 47L42 84L37 47L0 42L37 37Z" fill="#ffe9a8"/><path d="M42 24L44.6 39.4L60 42L44.6 44.6L42 60L39.4 44.6L24 42L39.4 39.4Z" fill="#fffaf0"/></svg></div>
 
   <main>
     <!-- TAUX -->
@@ -413,6 +636,7 @@ body.nodata .dot{display:none}
       <div style="font-size:46px;letter-spacing:.2em;color:#ffe2a0;font-family:Georgia,serif">Genève parle votre langue · Geneva speaks your language</div>
       <div class="wttl" style="font-size:58px;letter-spacing:.3em;color:#ffd76a;margin-top:36px">HELVETICA EXCHANGE · GENÈVE</div>
     </section>
+
   </main>
 
   <div id="tickw"><div id="tick"></div></div>
@@ -428,6 +652,8 @@ body.nodata .dot{display:none}
 
   <div class="frame"></div>
   <div class="corn c1"></div><div class="corn c2"></div><div class="corn c3"></div><div class="corn c4"></div>
+  <div id="guirl"></div>
+  <canvas id="fw"></canvas>
 
   <!-- PAGE OR « PANNEAU RÉEL » -->
   <section id="sc-goldpanel">
@@ -443,6 +669,66 @@ body.nodata .dot{display:none}
     <img id="bl-decor" alt="">
     <div class="ray"></div>
   </section>
+
+  <!-- AFFICHE DE FÊTE (plein écran) : la photo de la fête dans le décor maison (rade de nuit, marbre) ;
+       le vœu, la date, l'année et le compte à rebours sont posés par le script, selon la fête en cours -->
+  <section id="sc-affiche">
+    <div id="af-im"></div>
+    <div class="af-vig"></div>
+    <div class="af-haut"></div><div class="af-bas"></div>
+    <div id="af-top">
+      <div><div id="af-k"></div></div>
+      <div><div id="af-o" class="or"></div></div>
+      <div><div id="af-h" class="or"></div></div>
+      <div><div id="af-e"></div></div>
+      <div id="af-q"></div>
+    </div>
+    <div class="cdg" id="af-cd">
+      <div class="cdu cj"><b></b><span><i class="l1">jours</i><i class="l2">days</i></span></div>
+      <div class="cdu"><b></b><span><i class="l1">heures</i><i class="l2">hours</i></span></div>
+      <div class="cdu"><b></b><span><i class="l1">minutes</i><i class="l2">minutes</i></span></div>
+      <div class="cdu"><b></b><span><i class="l1">secondes</i><i class="l2">seconds</i></span></div>
+    </div>
+    <div id="af-crest"></div>
+    <div class="sig"><div class="sg-w or">HELVETICA EXCHANGE</div><div class="sg-s">GENÈVE · CHANGE · OR · ARGENT</div></div>
+  </section>
+
+  <!-- RÉCIT DE LA FÊTE (plein écran) : photos et phrases de la fête en cours, posées par le script -->
+  <section id="sc-recit" class="rc">
+    <div class="rc-imgs"></div>
+    <div class="rc-scrim"></div>
+    <div class="rc-ls"></div>
+    <div class="rc-fin rc-f"><div class="rc-f1"></div><div class="rc-f2"></div><div class="rc-f3"></div></div>
+  </section>
+
+  <!-- RACHAT DE BIJOUX EN OR (plein écran, toute l'année, dans chaque boucle) -->
+  <section id="sc-bijoux" class="rc">
+    <div class="rc-imgs"></div>
+    <div class="rc-hautb"></div>
+    <div class="rc-scrim"></div>
+    <div class="rc-top">RACHAT D&rsquo;OR · BIJOUX · WE BUY GOLD</div>
+    <div class="bj-titre rc-f">
+      <div class="rc-f1">Nous rachetons<br>vos bijoux en or</div>
+      <div class="rc-f2">We buy gold jewellery, even broken</div>
+    </div>
+    <div class="rc-ls"></div>
+    <div class="rc-fin rc-f">
+      <div class="kts">
+        <div class="kt"><i></i><b>8<small>ct</small></b><span>333 ‰</span></div>
+        <div class="kt"><i></i><b>9<small>ct</small></b><span>375 ‰</span></div>
+        <div class="kt"><i></i><b>14<small>ct</small></b><span>585 ‰</span></div>
+        <div class="kt"><i></i><b>18<small>ct</small></b><span>750 ‰</span></div>
+        <div class="kt"><i></i><b>21<small>ct</small></b><span>875 ‰</span></div>
+        <div class="kt"><i></i><b>22<small>ct</small></b><span>916 ‰</span></div>
+        <div class="kt"><i></i><b>24<small>ct</small></b><span>999 ‰</span></div>
+      </div>
+      <div class="rc-f3">ESTIMATION SUR PLACE · PIÈCE D&rsquo;IDENTITÉ REQUISE</div>
+      <div class="bj-or" id="bj-or"></div>
+    </div>
+  </section>
+
+  <!-- FILM (emplacement permanent) : n'entre dans la boucle que si assets/film.mp4 existe ET se lit -->
+  <section id="sc-film"><video id="fl-v" muted playsinline webkit-playsinline preload="none"></video></section>
 
   <!-- LE POINÇON -->
   <section id="sc-stamp">
@@ -464,7 +750,9 @@ body.nodata .dot{display:none}
     <div id="nt-scrim"></div>
     <div id="nt-logo"></div>
     <div class="nt-t">OR FIN 999.9 · CHF · L'ONCE</div>
-    <div class="nt-v"><span id="nt-val">—</span><span id="nt-ar" style="color:#8ef08a"></span></div>
+    <div id="nt-fd"></div>
+    <div class="nt-v"><span id="nt-val">—</span><span id="nt-ar" style="color:#8ef08a"></span><span id="nt-cd"></span></div>
+    <div id="nt-fete"><div><div id="nt-f1" class="or"></div></div><div id="nt-f2" class="or"></div></div>
     <div class="nt-u">COURS EN DIRECT · LIVE</div>
     <div class="nt-s">L'or ne dort jamais · Gold never sleeps</div>
     <div id="nt-open">OUVERTURE À 8H30</div>
@@ -488,7 +776,30 @@ body.nodata .dot{display:none}
    localStorage : derniers taux (36 h max, toujours horodatés à l'écran), historique du jour,
    photo locale de la grille affichée à 19 h, mémoire d'or. Aucune valeur codée en dur. */
 'use strict';
-var HX_VERSION = '4.0.1';
+var HX_VERSION = '4.3.0';   /* 31.12.2026 : calendrier des fêtes (dates et années calculées) · affiches dans le décor maison ·
+                              compte à rebours · récits en photos · page bijoux permanente · feu d'or */
+
+/* ── aperçu à une autre date : ?date=2027-03-20T21:20 (ou …T21:24:30). Toute la page se croit à cette date et
+      l'horloge avance normalement ; en aperçu, rien n'est écrit dans la mémoire locale de la vitrine. ── */
+var TOFF = 0;
+(function(){
+  var m = /[?&]date=(\d{4})-(\d\d)-(\d\d)(?:T(\d\d)[:h](\d\d)(?::(\d\d))?)?/.exec(location.search);
+  if (!m) return;
+  var RD = Date, t = new RD(+m[1], +m[2]-1, +m[3], m[4] ? +m[4] : 12, m[5] ? +m[5] : 0, m[6] ? +m[6] : 0).getTime();
+  if (isNaN(t)) return;
+  TOFF = t - RD.now();
+  var FD = function(a, b, c, d, e, f, g){
+    var n = arguments.length;
+    if (!(this instanceof FD)) return (new RD(RD.now()+TOFF)).toString();
+    if (n===0) return new RD(RD.now()+TOFF);
+    if (n===1) return new RD(a);
+    return new RD(a, b, n>2 ? c : 1, n>3 ? d : 0, n>4 ? e : 0, n>5 ? f : 0, n>6 ? g : 0);
+  };
+  FD.prototype = RD.prototype;
+  FD.now = function(){ return RD.now()+TOFF; };
+  FD.UTC = RD.UTC; FD.parse = RD.parse;
+  window.Date = FD;
+})();
 
 /* ── réglages (tout ce que Fafa peut vouloir changer est ici) ── */
 var CFG = {
@@ -496,10 +807,21 @@ var CFG = {
   retryMs: [15000, 30000, 60000, 120000],
   liveMaxMin: 20,                 /* au-delà : « derniers taux » (point creux, heure affichée) */
   cacheMaxH: 36,                  /* au-delà : pas de taux affichés → « cours au comptoir » */
-  hookSec: 8, ratesSec: 22, ratesAgainSec: 18, goldSec: 13, panelSec: 13, msgSec: 8, stampSec: 9,
+  hookSec: 8, ratesSec: 22, ratesAgainSec: 18, goldSec: 13, panelSec: 13, msgSec: 10, stampSec: 10,
   photoHour: 19,                  /* photo locale de la grille affichée (référence des flèches) */
   reloadAt: '05:10',              /* rechargement quotidien (mises à jour + hygiène mémoire) */
-  colsAltMs: 11000                /* alternance FR / EN des entêtes de colonnes */
+  colsAltMs: 11000,               /* alternance FR / EN des entêtes de colonnes */
+  /* ── calendrier des fêtes (v4.3) ── */
+  fetes: 'auto',                  /* 'auto' = chaque fête s'allume et s'éteint seule, à sa date · 'off' = tout couper */
+  fetesOff: [],                   /* fêtes à ne jamais afficher, par leur identifiant : ['mawlid','peres'] (liste : README) */
+  afficheSec: 14, recitSec: 16,   /* page de vœux (photo, date, compte à rebours) · récit : 16 = à sa durée propre (21 à 24 s), 18 = plus lent */
+  bijoux: true, bijouxSec: 25,    /* page « rachat de bijoux en or » : toute l'année, dans chaque boucle (15 s de récit + 10 s pour l'échelle des carats) */
+  longSec: 20,                    /* une page de cette durée ou plus (récit, bijoux, film) passe seule entre deux pages de taux */
+  feuxSec: 80, revMin: 360,       /* feu d'or au passage (Nouvel An, Norouz) · la grande annonce reste jusqu'à la fin de la nuit */
+  feuxRappelSec: 240,             /* pendant la grande annonce : une salve de feu d'or toutes les 4 minutes (0 = aucune) */
+  filmMaxSec: 45,                 /* assets/film.mp4 : durée maximale tolérée dans la boucle */
+  /* jours fériés genevois : à l'aube de ces jours, pas d'« ouverture à 8h30 » annoncée */
+  feries: ['01-01','vendredi-saint','lundi-paques','ascension','lundi-pentecote','08-01','jeune-genevois','12-25','12-31']
 };
 var CUR = [
   ['EUR','Euro', 1],
@@ -527,9 +849,274 @@ if (LOWFX){
     '#mframe img.kb{animation:none !important}'+
     '.brand h1{filter:none !important}'+
     '#gwi-path{filter:none !important}'+
-    '.row.fl-up,.row.fl-dn{animation-duration:1.2s}';
+    '.row.fl-up,.row.fl-dn{animation-duration:1.2s}'+
+    '#af-o,#af-h,#af-crest,.rc-or,.rc-f1,#etoile svg{filter:none !important}'+
+    '.cdu,.kt{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}';
   document.head.appendChild(st0);
 }
+
+/* ═══════════ CALENDRIER DES FÊTES (v4.3) ═══════════
+   Chaque fête s'allume « avant » jours avant son moment et s'éteint seule « apres » jours après son jour : hors de ces
+   fenêtres, rien n'apparaît. Les dates et les années sont calculées (Pâques, équinoxe, fêtes mobiles) ou lues dans des
+   tables 2026–2050 tirées des calendriers hébraïque et musulman (Umm al-Qura). Plusieurs fêtes peuvent tomber ensemble.
+   Aperçu : ?date=2027-03-20T21:20 · forcer une fête : ?fete=norouz · tout couper : ?fete=off ou CFG.fetes='off'. */
+function pad2(n){ return ('0'+n).slice(-2); }
+function jour0(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+function plusJ(d, n, h){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()+n, h||0); }      /* minuit (ou h heures), n jours plus loin */
+function ecartJ(a, b){ return Math.round((jour0(b).getTime()-jour0(a).getTime())/86400000); }
+function deIso(s){ return new Date(+s.substr(0,4), +s.substr(5,2)-1, +s.substr(8,2)); }
+
+/* Pâques (Meeus, Jones, Butcher) · n-ième jour de semaine d'un mois · Jeûne genevois */
+function paques(y){
+  var a=y%19, b=Math.floor(y/100), c=y%100, d=Math.floor(b/4), e=b%4, f=Math.floor((b+8)/25), g=Math.floor((b-f+1)/3),
+      h=(19*a+b-d-g+15)%30, i=Math.floor(c/4), k=c%4, l=(32+2*e+2*i-h-k)%7, m=Math.floor((a+11*h+22*l)/451),
+      mo=Math.floor((h+l-7*m+114)/31), da=((h+l-7*m+114)%31)+1;
+  return new Date(y, mo-1, da);
+}
+function nieme(y, mois, jsem, n){ var d=new Date(y,mois,1), k=(jsem-d.getDay()+7)%7; return new Date(y,mois,1+k+7*(n-1)); }
+function jeuneGenevois(y){ return plusJ(nieme(y,8,0,1), 4); }          /* le jeudi qui suit le premier dimanche de septembre */
+
+/* Norouz : l'instant de l'équinoxe de mars. 2027 = heure officielle iranienne (23 h 54 min 43 s à Téhéran) ; 2028–2035 =
+   éphémérides de l'IMCCE, à quelques secondes ; ensuite calcul de Meeus (ch. 27), à ± 20 s. Table : 20 mars, heure UTC. */
+var TAHVIL = {2027:[20,24,43,1], 2028:[2,17,10], 2029:[8,2,0], 2030:[13,52,8], 2031:[19,41,1], 2032:[1,21,56], 2033:[7,22,47], 2034:[13,17,32], 2035:[19,2,48]};
+var EQ_T=[485,324.96,1934.136,203,337.23,32964.467,199,342.08,20.186,182,27.85,445267.112,156,73.14,45036.886,136,171.52,22518.443,77,222.54,65928.934,74,296.72,3034.906,70,243.58,9037.513,58,119.81,33718.147,52,297.17,150.678,50,21.02,2281.226,45,247.54,29929.562,44,325.15,31555.956,29,60.93,4443.417,18,155.12,67555.328,17,288.79,4562.452,16,198.04,62894.029,14,199.76,31436.921,12,95.39,14577.848,12,287.11,31931.756,12,320.81,34777.259,9,227.73,1222.114,8,15.45,16859.074];
+function equinoxeMars(y){
+  var Y=(y-2000)/1000, j0=2451623.80984+365242.37404*Y+0.05169*Y*Y-0.00411*Y*Y*Y-0.00057*Y*Y*Y*Y;
+  var T=(j0-2451545)/36525, W=(35999.373*T-2.47)*Math.PI/180, dl=1+0.0334*Math.cos(W)+0.0007*Math.cos(2*W), S=0, i;
+  for(i=0;i<EQ_T.length;i+=3) S+=EQ_T[i]*Math.cos((EQ_T[i+1]+EQ_T[i+2]*T)*Math.PI/180);
+  return new Date(Math.round(((j0+0.00001*S/dl-2440587.5)*86400-(69+0.25*(y-2020)))*1000));
+}
+function norouzMoment(y){ var t=TAHVIL[y]; return t ? new Date(Date.UTC(y,2,20,t[0],t[1],t[2])) : equinoxeMars(y); }
+function norouzJour(y){          /* 1er Farvardin : le jour de l'équinoxe s'il tombe avant midi à Téhéran, sinon le lendemain */
+  var t=new Date(norouzMoment(y).getTime()+12600000), d=new Date(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate());
+  return t.getUTCHours()>=12 ? plusJ(d,1) : d;
+}
+/* coucher du soleil à Genève (46,20 N · 6,15 E), à ± 2 min : début des fêtes qui commencent le soir */
+function coucher(d){
+  var R=Math.PI/180, n=Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())/86400000+2440587.5+0.5-2451545), js=n-6.15/360;
+  var M=(357.5291+0.98560028*js)%360, C=1.9148*Math.sin(M*R)+0.02*Math.sin(2*M*R)+0.0003*Math.sin(3*M*R), L=(M+C+282.9372)%360;
+  var jt=2451545+js+0.0053*Math.sin(M*R)-0.0069*Math.sin(2*L*R), de=Math.asin(Math.sin(L*R)*Math.sin(23.44*R));
+  var cw=(Math.sin(-0.833*R)-Math.sin(46.2*R)*Math.sin(de))/(Math.cos(46.2*R)*Math.cos(de));
+  return new Date(Math.round((jt+Math.acos(Math.max(-1,Math.min(1,cw)))/R/360-2440587.5)*86400000));
+}
+/* tables 2026–2050 : 1er Tichri (Roch Hachana), 25 Kislev (Hanoucca) · 1er Ramadan, 1er Chawwal (Aïd el-Fitr),
+   10 Dhou al-Hijja (Aïd al-Adha), 1er Mouharram, 12 Rabi' al-awwal (Mawlid) selon Umm al-Qura — l'annonce locale
+   peut décaler une fête musulmane d'un jour : les fenêtres le couvrent et aucun décompte à la seconde n'est affiché. */
+var TB = {
+  rosh:'2026-09-12 2027-10-02 2028-09-21 2029-09-10 2030-09-28 2031-09-18 2032-09-06 2033-09-24 2034-09-14 2035-10-04 2036-09-22 2037-09-10 2038-09-30 2039-09-19 2040-09-08 2041-09-26 2042-09-15 2043-10-05 2044-09-22 2045-09-12 2046-10-01 2047-09-21 2048-09-08 2049-09-27 2050-09-17',
+  hanou:'2026-12-05 2027-12-25 2028-12-13 2029-12-02 2030-12-21 2031-12-10 2032-11-28 2033-12-17 2034-12-07 2035-12-26 2036-12-14 2037-12-03 2038-12-22 2039-12-12 2040-11-30 2041-12-18 2042-12-08 2043-12-27 2044-12-15 2045-12-04 2046-12-24 2047-12-13 2048-11-30 2049-12-20 2050-12-10',
+  ramadan:'2026-02-18 2027-02-08 2028-01-28 2029-01-16 2030-01-05 2030-12-26 2031-12-16 2032-12-04 2033-11-23 2034-11-12 2035-11-01 2036-10-21 2037-10-10 2038-09-30 2039-09-19 2040-09-08 2041-08-28 2042-08-17 2043-08-06 2044-07-26 2045-07-16 2046-07-05 2047-06-25 2048-06-13 2049-06-02 2050-05-22',
+  fitr:'2026-03-20 2027-03-09 2028-02-26 2029-02-14 2030-02-04 2031-01-24 2032-01-14 2033-01-03 2033-12-23 2034-12-12 2035-12-01 2036-11-19 2037-11-09 2038-10-29 2039-10-19 2040-10-07 2041-09-27 2042-09-16 2043-09-05 2044-08-24 2045-08-14 2046-08-04 2047-07-24 2048-07-13 2049-07-02 2050-06-21',
+  adha:'2026-05-27 2027-05-16 2028-05-05 2029-04-24 2030-04-13 2031-04-02 2032-03-22 2033-03-12 2034-03-01 2035-02-19 2036-02-08 2037-01-27 2038-01-16 2039-01-05 2039-12-26 2040-12-15 2041-12-04 2042-11-23 2043-11-12 2044-11-01 2045-10-21 2046-10-11 2047-09-30 2048-09-19 2049-09-08 2050-08-28',
+  hegire:'2026-06-16 2027-06-06 2028-05-25 2029-05-14 2030-05-04 2031-04-23 2032-04-11 2033-04-01 2034-03-22 2035-03-11 2036-02-29 2037-02-17 2038-02-06 2039-01-26 2040-01-15 2041-01-04 2041-12-25 2042-12-14 2043-12-03 2044-11-21 2045-11-11 2046-10-31 2047-10-21 2048-10-09 2049-09-29 2050-09-18',
+  mawlid:'2026-08-25 2027-08-14 2028-08-03 2029-07-24 2030-07-13 2031-07-02 2032-06-20 2033-06-10 2034-05-30 2035-05-20 2036-05-09 2037-04-28 2038-04-17 2039-04-06 2040-03-25 2041-03-15 2042-03-05 2043-02-22 2044-02-12 2045-01-31 2046-01-20 2047-01-09 2047-12-29 2048-12-18 2049-12-08 2050-11-27'
+};
+var TBM = {};
+function tableDe(nom, dec){
+  var k=nom+'|'+(dec||0), a, o, i;
+  if (TBM[k]) return TBM[k];
+  a=TB[nom].split(' '); o=[];
+  for(i=0;i<a.length;i++) o.push(plusJ(deIso(a[i]), dec||0));
+  TBM[k]=o; return o;
+}
+function roshDe(g){ var a=tableDe('rosh',0), i; for(i=0;i<a.length;i++) if(a[i].getFullYear()===g) return a[i]; return new Date(g,8,20); }
+function hegire(d){ return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())/86400000+2440587.5-1948439.5+2)/354.36707)+1; }
+function chiffresFa(n){ var s=String(n), o='', i; for(i=0;i<s.length;i++) o+=String.fromCharCode(0x06F0+(+s.charAt(i))); return o; }
+
+/* ── récits en photos (une histoire en quelques images, la phrase d'or, puis l'invitation) ── */
+var R_NOEL = {dossier:'fetes', p:'cadeau', im:['loupe','ruban','sapin','noeud','ecrin','mains'], ti:[0,3.5,6.1,8.7,11.0,13.7],
+  l:[['Un parfum s’évapore.',0.6,4.7],['Un téléphone se démode.',5.3,9.6],['L’or se transmet.',10.4,13.4,1]], fin:14.0, sec:21,
+  f:['Cette année,<br>offrez un patrimoine.','This year, give gold.','PIÈCES &amp; LINGOTS D’OR · AU COMPTOIR']};
+var R_AN = {dossier:'fetes', p:'an', im:['montre','coupes','matin','etrennes'], ti:[0,4.0,8.0,12.0],
+  l:[['Minuit passe.',0.6,3.7],['Le champagne s’évente.',4.6,7.7],['Les résolutions s’oublient.',8.6,11.7],['L’or demeure.',12.6,16.2,1]], fin:16.8, sec:24, bas:1,
+  f:['Pour les étrennes, pensez à l’or.','For New Year gifts, think gold.','PIÈCES &amp; LINGOTS D’OR · AU COMPTOIR']};
+var R_NOROUZ = {dossier:'fetes', p:'norouz', im:['haftsin','sabzeh','miroir','sekkeh','eidi'], ti:[0,3.5,6.6,9.9,13.7],
+  l:[['Les jacinthes fanent.',0.6,4.7],['Les bougies se consument.',5.3,9.6],['La sekkeh demeure.',10.4,13.4,1]], fin:14.0, sec:21,
+  f:['Cette année,<br>un eidi en or.','This Nowruz, give gold.','PIÈCES D’OR · AU COMPTOIR']};
+var R_PAQUES = {dossier:'fetes', p:'paques', im:['chocolat','nid','chasse','branche'], ti:[0,4.5,9.0,13.2],
+  l:[['Le chocolat fond au soleil.',0.6,4.1],['L’or, à 1064 °C.',5.1,8.6],['Offrez les deux.',9.6,12.9,1]], fin:13.7, sec:21,
+  f:['À Pâques, offrez<br>ce qui se garde.','Give something that keeps.','PIÈCES D’OR · AU COMPTOIR']};
+
+/* ── LES FÊTES ──
+   avant / apres : jours d'affichage avant le moment et après le jour · rang 1 = passe devant · cd = compte à rebours en tuiles ·
+   nuit = décompte géant la nuit · feux = feu d'or au passage · soir = la fête commence la veille au coucher du soleil ·
+   couchant = elle commence le soir même · tb = table de dates [nom, décalage en jours] · img = photo (assets/fetes/<img>.jpg) ·
+   t = textes : h vœu · hav avant le moment · o / oav écriture d'origine · e / eav anglais · n nom [fr, en] · l autres langues · m message du jour [fr, en].
+   Pour éteindre une fête : CFG.fetesOff. Pour en ajouter une : une ligne ici et, si l'on veut, sa photo. */
+var FETES = [
+  {id:'an', rang:1, avant:2, apres:1, cd:1, nuit:1, feux:1, decor:'neige', guirl:1, embl:'etoile', recit:R_AN,
+   d:function(y){ return new Date(y,0,1); },
+   t:{h:'Bonne Année {AN}', hav:'{AN}', e:'Happy New Year', eav:'Belle fin d’année · Season’s Greetings', court:'Bonne Année', gros:'{AN}', n:['Nouvel An {AN}','New Year {AN}'],
+      l:['Frohes neues Jahr','Buon Anno','Feliz Año Nuevo','Feliz Ano Novo','سال نو مبارک','كل عام وأنتم بخير','С Новым годом','謹賀新年','新年快乐','Mutlu Yıllar']}},
+  {id:'noel', rang:1, avant:2, apres:0, cd:1, nuit:1, decor:'neige', guirl:1, embl:'etoile', recit:R_NOEL,
+   d:function(y){ return new Date(y,11,25); },
+   t:{h:'Joyeux Noël', e:'Merry Christmas', court:'Joyeux Noël', n:['Noël','Christmas'],
+      l:['Frohe Weihnachten','Buon Natale','Feliz Navidad','Feliz Natal','کریسمس مبارک','عيد ميلاد مجيد','メリークリスマス','圣诞快乐']}},
+  {id:'paques', rang:1, avant:2, apres:1, decor:'petales', embl:'oeuf', recit:R_PAQUES,
+   d:function(y){ return paques(y); },
+   t:{h:'Joyeuses Pâques', e:'Happy Easter', n:['Pâques','Easter'],
+      l:['Frohe Ostern','Buona Pasqua','Felices Pascuas','Feliz Páscoa','Vrolijk Pasen','Glad Påsk','Wesołych Świąt','عيد فصح مجيد','复活节快乐']}},
+  {id:'ascension', rang:2, avant:1, apres:0, decor:'petales', img:'rade',
+   d:function(y){ return plusJ(paques(y),39); },
+   t:{h:'Bonne fête de l’Ascension', e:'Happy Ascension Day', n:['Ascension','Ascension Day']}},
+  {id:'pentecote', rang:2, avant:1, apres:1, decor:'petales', img:'rade',
+   d:function(y){ return plusJ(paques(y),49); },
+   t:{h:'Bonne Pentecôte', e:'Happy Pentecost', n:['Pentecôte','Pentecost']}},
+  {id:'aout', rang:1, avant:1, apres:0, embl:'croix',
+   d:function(y){ return new Date(y,7,1); },
+   t:{h:'Bonne Fête nationale', e:'Happy Swiss National Day', n:['Fête nationale','Swiss National Day'], l:['Schönen 1. August','Buon 1° agosto','Bella festa naziunala']}},
+  {id:'jeune', rang:2, avant:1, apres:0,
+   d:function(y){ return jeuneGenevois(y); },
+   t:{h:'Bon Jeûne genevois', e:'Geneva Fast Day', n:['Jeûne genevois','Geneva Fast Day']}},
+  {id:'escalade', rang:2, avant:2, apres:0, decor:'neige',
+   d:function(y){ var w=new Date(y,11,12).getDay(); return new Date(y,11, w<=3 ? 12-w : 19-w); },      /* le dimanche du week-end le plus proche du 12 décembre */
+   t:{h:'Bonne Escalade', e:'Geneva’s Escalade · 1602', n:['L’Escalade','The Escalade']}},
+  {id:'valentin', rang:2, avant:2, apres:0, embl:'coeur',
+   d:function(y){ return new Date(y,1,14); },
+   t:{h:'Bonne Saint-Valentin', e:'Happy Valentine’s Day', n:['Saint-Valentin','Valentine’s Day'], m:['dites-le en or','say it in gold']}},
+  {id:'meres', rang:2, avant:2, apres:0, decor:'petales', embl:'coeur',
+   d:function(y){ return nieme(y,4,0,2); },
+   t:{h:'Bonne fête des Mères', e:'Happy Mother’s Day', n:['Fête des Mères','Mother’s Day'], m:['l’or se transmet, de mère en fille','gold, from mother to daughter']}},
+  {id:'peres', rang:2, avant:2, apres:0, img:'rade',
+   d:function(y){ return nieme(y,5,0,1); },
+   t:{h:'Bonne fête des Pères', e:'Happy Father’s Day', n:['Fête des Pères','Father’s Day']}},
+  /* ── Iran ── */
+  {id:'norouz', rang:1, avant:2, apres:2, cd:1, nuit:1, feux:1, heure:1, decor:'petales', embl:'rosace', recit:R_NOROUZ,
+   d:function(y){ return jour0(norouzMoment(y)); }, inst:function(D){ return norouzMoment(D.getFullYear()); },
+   t:{of:'fa', o:'نوروز مبارک', oav:'نوروز {ANPF}', h:'Joyeux Norouz {ANP}', hav:'Norouz {ANP}', e:'Happy Nowruz', eav:'Persian New Year',
+      court:'Joyeux Norouz', gros:'{ANP}', n:['Norouz {ANP}','Nowruz {ANP}'],
+      l:['هر روزتان نوروز، نوروزتان پیروز','سال نو مبارک','Newroz pîroz be','Novruz bayramınız mübarək','Наврӯз муборак','Nevruz kutlu olsun']}},
+  {id:'yalda', rang:1, avant:2, apres:0, finH:6, cd:1, couchant:1, decor:'neige', embl:'rosace',
+   d:function(y){ return plusJ(norouzJour(y), 275); },
+   t:{of:'fa', o:'شب یلدا مبارک', oav:'شب یلدا', h:'Joyeuse nuit de Yalda', hav:'La nuit de Yalda', e:'The longest night of the year', n:['Yalda','Yalda Night']}},
+  {id:'tchahar', rang:2, avant:1, apres:0, finH:3, couchant:1, embl:'rosace', img:'rade',
+   d:function(y){ var n=norouzJour(y), k=(n.getDay()-3+7)%7; return plusJ(n, -(k===0 ? 7 : k)-1); },
+   t:{of:'fa', o:'چهارشنبه‌سوری مبارک', oav:'چهارشنبه‌سوری', h:'Tchaharchanbé-Souri', e:'Festival of Fire', n:['Tchaharchanbé-Souri','Festival of Fire']}},
+  {id:'sizdah', rang:2, avant:1, apres:0, decor:'petales', embl:'rosace', img:'rade',
+   d:function(y){ return plusJ(norouzJour(y), 12); },
+   t:{of:'fa', o:'سیزده‌بدر مبارک', h:'Sizdah Bedar', e:'Nature Day', n:['Sizdah Bedar','Nature Day']}},
+  /* ── fêtes juives (elles commencent la veille au coucher du soleil) ── */
+  {id:'roch', rang:1, avant:1, apres:1, soir:1, tb:['rosh',0],
+   t:{of:'he', o:'שנה טובה ומתוקה', oav:'ראש השנה', h:'Chana Tova {ANH}', hav:'Roch Hachana {ANH}', e:'Happy Jewish New Year', eav:'Jewish New Year', n:['Roch Hachana {ANH}','Rosh Hashanah {ANH}']}},
+  {id:'kippour', rang:2, avant:1, apres:0, soir:1, tb:['rosh',9], img:'rade',
+   t:{of:'he', o:'גמר חתימה טובה', oav:'יום כיפור', h:'Gmar Hatima Tova', hav:'Yom Kippour', e:'May you be sealed for a good year', eav:'Yom Kippur', n:['Yom Kippour','Yom Kippur']}},
+  {id:'soukkot', rang:2, avant:1, apres:1, soir:1, tb:['rosh',14],
+   t:{of:'he', o:'חג סוכות שמח', oav:'סוכות', h:'Joyeuse fête de Soukkot', hav:'Soukkot', e:'Happy Sukkot', eav:'Sukkot', n:['Soukkot','Sukkot']}},
+  {id:'hanoucca', rang:1, avant:1, apres:7, soir:1, tb:['hanou',0], decor:'neige',
+   t:{of:'he', o:'חג חנוכה שמח', oav:'חנוכה', h:'Joyeuse fête de Hanoucca', hav:'Hanoucca', e:'Happy Hanukkah', eav:'Hanukkah · Festival of Lights', n:['Hanoucca','Hanukkah']}},
+  {id:'pourim', rang:2, avant:1, apres:0, soir:1, tb:['rosh',-193],
+   t:{of:'he', o:'פורים שמח', oav:'פורים', h:'Joyeux Pourim', hav:'Pourim', e:'Happy Purim', eav:'Purim', n:['Pourim','Purim']}},
+  {id:'pessah', rang:1, avant:1, apres:1, soir:1, tb:['rosh',-163],
+   t:{of:'he', o:'חג פסח שמח', oav:'פסח', h:'Joyeuse fête de Pessa’h', hav:'Pessa’h', e:'Happy Passover', eav:'Passover', n:['Pessa’h','Passover']}},
+  {id:'chavouot', rang:2, avant:1, apres:1, soir:1, tb:['rosh',-113], img:'rade',
+   t:{of:'he', o:'חג שבועות שמח', oav:'שבועות', h:'Joyeuse fête de Chavouot', hav:'Chavouot', e:'Happy Shavuot', eav:'Shavuot', n:['Chavouot','Shavuot']}},
+  /* ── fêtes musulmanes (dates Umm al-Qura ; l'annonce locale peut différer d'un jour : ni date ni décompte affichés) ── */
+  {id:'ramadan', rang:1, avant:1, apres:2, tb:['ramadan',0], sansQuand:1, embl:'croissant',
+   t:{of:'ar', o:'رمضان مبارك', h:'Bon Ramadan', e:'Ramadan Mubarak', n:['Ramadan {ANI}','Ramadan {ANI}'],
+      l:['رمضان كريم','ماه رمضان مبارک','Hayırlı Ramazanlar','Ramazan šerif mubarek olsun']}},
+  {id:'fitr', rang:1, avant:1, apres:2, tb:['fitr',0], sansQuand:1, embl:'croissant',
+   t:{of:'ar', o:'عيد مبارك', oav:'عيد الفطر', h:'Aïd Moubarak', hav:'Aïd el-Fitr {ANI}', e:'Eid Mubarak', eav:'Eid al-Fitr', n:['Aïd el-Fitr {ANI}','Eid al-Fitr {ANI}'],
+      l:['عيد فطر مبارك','عید سعید فطر مبارک','Bayramınız mübarek olsun','Bajram šerif mubarek olsun','Gëzuar Bajramin','كل عام وأنتم بخير']}},
+  {id:'adha', rang:1, avant:1, apres:3, tb:['adha',0], sansQuand:1, embl:'croissant',
+   t:{of:'ar', o:'عيد أضحى مبارك', oav:'عيد الأضحى', h:'Aïd Moubarak', hav:'Aïd al-Adha {ANI}', e:'Eid Mubarak', eav:'Eid al-Adha', n:['Aïd al-Adha {ANI}','Eid al-Adha {ANI}'],
+      l:['عید سعید قربان مبارک','Bayramınız mübarek olsun','Bajram šerif mubarek olsun','Urime Kurban Bajrami','كل عام وأنتم بخير']}},
+  {id:'hegire', rang:2, avant:1, apres:0, tb:['hegire',0], sansQuand:1, embl:'croissant', img:'ramadan',
+   t:{of:'ar', o:'عام هجري سعيد', h:'Bonne année {ANI} de l’Hégire', e:'Happy Islamic New Year', n:['Nouvel An de l’Hégire','Islamic New Year']}},
+  {id:'mawlid', rang:2, avant:1, apres:0, tb:['mawlid',0], sansQuand:1, embl:'croissant', img:'ramadan',
+   t:{of:'ar', o:'مولد نبوي شريف', h:'Mawlid', e:'The Prophet’s Birthday', n:['Mawlid','Mawlid']}}
+];
+
+/* l'instant où la fête arrive : un instant précis (Norouz), le coucher du soleil (la veille ou le soir même), sinon minuit */
+function instantDe(f, D){
+  if (f.inst) return f.inst(D);
+  if (f.soir) return coucher(plusJ(D,-1));
+  if (f.couchant) return coucher(D);
+  return D;
+}
+/* les années à écrire : grégorienne, persane, hébraïque, hégirienne */
+function annees(F){
+  var D=F.D, g=D.getFullYear();
+  F.an = g;
+  F.anp = (D.getTime() >= jour0(norouzMoment(g)).getTime()) ? g-621 : g-622;
+  F.anh = g + (D.getTime() >= roshDe(g).getTime() ? 3761 : 3760);
+  F.ani = hegire(D);
+}
+/* les fêtes en cours à l'instant d, la plus importante et la plus proche d'abord */
+function fetesLe(d){
+  var q=/[?&]fete=([a-z0-9]+)/.exec(location.search), out=[], off=CFG.fetesOff||[], t, y, i, j, k, f, ds, D, M, deb, fin, best, bd, dist, non;
+  d = d || new Date(); t = d.getTime(); y = d.getFullYear();
+  if (q && q[1]==='off') return out;
+  if (!q && CFG.fetes==='off') return out;
+  for (i=0;i<FETES.length;i++){
+    f=FETES[i];
+    if (q){ if (f.id!==q[1]) continue; }
+    else { non=false; for(k=0;k<off.length;k++) if(off[k]===f.id) non=true; if(non) continue; }
+    ds = f.tb ? tableDe(f.tb[0], f.tb[1]) : [f.d(y-1), f.d(y), f.d(y+1)];
+    best=null; bd=0;
+    for (j=0;j<ds.length;j++){
+      D=ds[j]; M=instantDe(f, D);
+      deb=plusJ(jour0(M), -(f.avant||0)); fin=plusJ(D, 1+(f.apres||0), f.finH||0);
+      if (q){ dist=Math.abs(t-M.getTime()); if(!best || dist<bd){ best={f:f, D:D, m:M, debut:deb, fin:fin}; bd=dist; } }
+      else if (t>=deb.getTime() && t<fin.getTime()){ best={f:f, D:D, m:M, debut:deb, fin:fin}; break; }
+    }
+    if (best){ best.avant = t < best.m.getTime(); annees(best); out.push(best); }
+  }
+  out.sort(function(a,b){ return (a.f.rang-b.f.rang) || (Math.abs(t-a.m.getTime())-Math.abs(t-b.m.getTime())); });
+  return out;
+}
+function feteLe(d){ var l=fetesLe(d); return l.length ? l[0] : null; }
+function feteOrdre(L){ var s='', i; for(i=0;i<L.length;i++) s+=L[i].f.id+dayKey(L[i].D)+';'; return s; }       /* les fêtes en cours, dans l'ordre */
+function feteCle(L){ var a=[], i; for(i=0;i<L.length;i++) a.push(L[i].f.id+dayKey(L[i].D)); a.sort(); return a.join(';'); }       /* les mêmes, sans ordre */
+
+/* ── les textes d'une fête, à l'instant présent ── */
+function rempl(s, F){
+  if(!s) return s||'';
+  return s.replace(/\{ANPF\}/g, chiffresFa(F.anp)).replace(/\{ANP\}/g, F.anp).replace(/\{ANH\}/g, F.anh).replace(/\{ANI\}/g, F.ani).replace(/\{AN\}/g, F.an);
+}
+function dateLongue(d){ return JOURS[d.getDay()]+' '+(d.getDate()===1 ? '1ER' : d.getDate())+' '+MOIS[d.getMonth()]+' '+d.getFullYear(); }
+function heureDe(F){ var M=F.m, ex=!!(TAHVIL[M.getUTCFullYear()] && TAHVIL[M.getUTCFullYear()][3]);
+  return pad2(M.getHours())+':'+pad2(M.getMinutes())+(ex ? ':'+pad2(M.getSeconds()) : '')+' À GENÈVE'; }
+/* « dans 2 jours », « c'est demain », « cette nuit, à minuit », « ce soir, au coucher du soleil » */
+function quand(F){
+  var f=F.f, M=F.m, d=ecartJ(new Date(), M), soleil=f.soir||f.couchant, soir=M.getHours()>=17;
+  if (f.sansQuand) return null;
+  if (M.getHours()===0 && M.getMinutes()===0){
+    if (d<=1) return f.nuit ? ['cette nuit, à minuit','tonight at midnight'] : ['c’est demain','tomorrow'];
+    return ['dans '+d+' jours','in '+d+' days'];
+  }
+  if (d<=0){
+    if (f.heure) return [(soir ? 'ce soir à ' : 'aujourd’hui à ')+M.getHours()+' h '+pad2(M.getMinutes()), (soir ? 'tonight at ' : 'today at ')+pad2(M.getHours())+':'+pad2(M.getMinutes())];
+    return soleil ? ['ce soir, au coucher du soleil','tonight at sundown'] : ['aujourd’hui','today'];
+  }
+  if (d===1) return (soleil||soir) ? ['demain soir','tomorrow evening'] : ['c’est demain','tomorrow'];
+  return ['dans '+d+' jours','in '+d+' days'];
+}
+function feteTexte(F){
+  var f=F.f, t=f.t, av=F.avant, X={of:t.of||''};
+  X.h = rempl((av && t.hav) ? t.hav : t.h, F);
+  X.num = !!(av && t.hav==='{AN}');
+  X.o = rempl(av ? (t.oav!==undefined ? t.oav : (t.hav ? '' : t.o)) : t.o, F);
+  X.e = rempl((av && t.eav) ? t.eav : t.e, F);
+  X.nom = [rempl(t.n[0],F), rempl(t.n[1],F)];
+  X.k = !av ? dateLongue(new Date())
+      : (f.sansQuand ? '' : ((f.soir ? 'DÈS LE ' : '')+dateLongue(f.soir ? plusJ(F.D,-1) : jour0(F.m))+(f.soir ? ' AU SOIR' : '')+(f.heure ? ' · '+heureDe(F) : '')));
+  X.q = av ? quand(F) : (t.m||null);
+  X.l = av ? null : (t.l||null);
+  X.court = t.court || rempl(t.h, F);
+  X.gros = rempl(t.gros, F);
+  X.tick = (av && t.hav) ? [X.nom[0], X.nom[1]] : [X.h, X.e];
+  X.voeu = X.tick[0]+' · '+X.tick[1];
+  return X;
+}
+
+/* ── les fêtes du moment (au chargement) : décor, guirlande, emblème, photos ── */
+var FL = fetesLe(), FCLE = feteCle(FL), FCUR = feteOrdre(FL);
+(function(){
+  var b=document.body, i, c='';
+  for(i=0;i<FL.length;i++){ if(FL[i].f.guirl && c.indexOf(' guirl')<0) c+=' guirl'; if(FL[i].f.embl && c.indexOf(' embl')<0) c+=' embl'; }
+  if (FL.length) c+=' fete';
+  b.className = (b.className+c).replace(/^\s+/,'');
+})();
 var OX = (function(){ var m = /[?&]ox=(-?\d+)/.exec(location.search); return m ? parseInt(m[1],10) : null; })();
 var OY = (function(){ var m = /[?&]oy=(-?\d+)/.exec(location.search); return m ? parseInt(m[1],10) : null; })();
 (function(){ var m = /[?&]vp=(\d+)/.exec(location.search);
@@ -692,7 +1279,7 @@ function vget(path){
     .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); });
 }
 function lsGet(k){ try{ var s=localStorage.getItem(k); return s?JSON.parse(s):null; }catch(e){ return null; } }
-function lsSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function lsSet(k,v){ if(TOFF) return; try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 function dayKey(d){ d=d||new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
 
 var model = null;          /* {fx:{code:{mid,u,a,v}}, all:[[code,midU]], xau, xag (CHF/kg), ts, src} */
@@ -810,7 +1397,7 @@ function loadCache(){
   model=c.model; SRC='cache'; render(false); return true;
 }
 /* âge des données = heure du VPS (si le flux du VPS s'arrête, on le voit aussi) */
-function dataAge(){ if(!model) return Infinity; var t=new Date(model.ts); if(isNaN(t)) return Infinity; return (Date.now()-t)/60000; }
+function dataAge(){ if(!model) return Infinity; var t=new Date(model.ts); if(isNaN(t)) return Infinity; return (Date.now()-TOFF-t)/60000; }
 function goldFresh(){ return !!(model && model.xau && dataAge() < CFG.cacheMaxH*60); }
 
 /* ═══════════ HISTORIQUE DU JOUR (fil d'or par devise) ═══════════ */
@@ -1047,7 +1634,9 @@ function render(fromLive){
 }
 /* ruban : métaux + crypto + devises de la liste blanche */
 function renderTicker(){
-  var parts=[], i;
+  var parts=[], i, TX;
+  for(i=0;i<FL.length && i<2;i++){ FL[i].avant = Date.now() < FL[i].m.getTime(); TX=feteTexte(FL[i]);      /* le vœu des fêtes en cours ouvre le ruban */
+    parts.push('<span class="ti"><b>'+TX.tick[0].toUpperCase()+'</b><span>'+TX.tick[1]+'</span></span><span class="tsep">◆</span>'); }
   if(!model){
     parts.push('<span class="ti"><b>HELVETICA EXCHANGE</b><span>GENÈVE</span></span><span class="tsep">◆</span>');
     parts.push('<span class="ti"><b>CHANGE</b><span>70 devises · 70 currencies</span></span><span class="tsep">◆</span>');
@@ -1135,28 +1724,76 @@ setInterval(function(){ var c=document.getElementById('cols'), en=/\ben\b/.test(
   c.className = en ? 'cols' : 'cols en';
   document.body.className = document.body.className.replace(/\ben\b/g,'').replace(/\s+/g,' ').trim() + (en ? '' : ' en'); }, CFG.colsAltMs);
 
-/* ── braises d'or (mode éco : petit canevas + halo pré-calculé) ── */
+/* ── le décor qui flotte (mode éco : petit canevas + halo pré-calculé). Hors fête : braises d'or qui montent, comme toujours.
+      Pendant une fête, selon la saison : NEIGE D'OR (Noël, Nouvel An, Yalda, Hanoucca) ou PÉTALES (Norouz, Pâques, printemps).
+      Même canevas, même coût ; hors fête, le rendu est inchangé. ── */
 (function(){
   var cv=document.getElementById('fxc'), ctx=cv.getContext('2d');
   var S = LOWFX ? (FORCE||576) : 2100, k = S/2100;
   cv.width=S; cv.height=S;
-  var N = LOWFX ? 24 : 42, P=[], i, spr=null;
-  if (LOWFX){
+  var MODE = '', i;
+  for(i=0;i<FL.length && !MODE;i++) MODE = FL[i].f.decor || '';
+  var SNOW = MODE==='neige', PET = MODE==='petales', TOMBE = SNOW||PET;
+  var N = SNOW ? (LOWFX ? 38 : 70) : PET ? (LOWFX ? 20 : 38) : (LOWFX ? 24 : 42), P=[], spr=null, pets=[];
+  if (LOWFX || SNOW){
     spr=document.createElement('canvas'); spr.width=24; spr.height=24;
     var sc2=spr.getContext('2d'), g2=sc2.createRadialGradient(12,12,0,12,12,12);
-    g2.addColorStop(0,'rgba(255,228,155,1)'); g2.addColorStop(.45,'rgba(255,200,90,.5)'); g2.addColorStop(1,'rgba(255,190,80,0)');
+    if (SNOW){ g2.addColorStop(0,'rgba(255,252,240,1)'); g2.addColorStop(.42,'rgba(255,238,196,.62)'); g2.addColorStop(1,'rgba(255,224,160,0)'); }
+    else { g2.addColorStop(0,'rgba(255,228,155,1)'); g2.addColorStop(.45,'rgba(255,200,90,.5)'); g2.addColorStop(1,'rgba(255,190,80,0)'); }
     sc2.fillStyle=g2; sc2.fillRect(0,0,24,24);
   }
-  function mk(y){ return {x:Math.random()*S, y:(y===undefined? Math.random()*S : y),
-    r:(2+Math.random()*4.5)*k, s:Math.max(.07,(.18+Math.random()*.55)*k), d:(Math.random()-.5)*.35*k,
-    a:.2+Math.random()*.4, tw:Math.random()*6.28}; }
+  if (PET){                                       /* quatre pétales pré-dessinés, à quatre inclinaisons : pas de rotation à calculer sur l'écran LED */
+    for(i=0;i<4;i++){
+      var pc=document.createElement('canvas'); pc.width=40; pc.height=40;
+      var px=pc.getContext('2d'), pg=px.createRadialGradient(20,20,1,20,20,17);
+      pg.addColorStop(0,'rgba(255,250,240,.96)'); pg.addColorStop(.6,'rgba(255,226,196,.86)'); pg.addColorStop(1,'rgba(255,200,160,.55)');
+      px.translate(20,20); px.rotate(i*Math.PI/4); px.scale(1,.55);
+      px.beginPath(); px.arc(0,0,16,0,6.2832); px.fillStyle=pg; px.fill();
+      pets.push(pc);
+    }
+  }
+  function mk(y){
+    if (SNOW){                                   /* un flocon sur cinq : gros, flou, lent (profondeur) */
+      var big = Math.random() < .2;
+      return {x:Math.random()*S, y:(y===undefined? Math.random()*S : y),
+        r:(big ? 6+Math.random()*5 : 2.6+Math.random()*2.8)*k,
+        s:(big ? .5+Math.random()*.4 : .75+Math.random()*1.05)*k,
+        d:(.04+Math.random()*.22)*k, a:(big ? .2+Math.random()*.2 : .5+Math.random()*.45),
+        tw:Math.random()*6.28, sw:.5+Math.random()*1.1};
+    }
+    if (PET){
+      return {x:Math.random()*S, y:(y===undefined? Math.random()*S : y), r:(9+Math.random()*9)*k,
+        s:(.6+Math.random()*.75)*k, d:(.1+Math.random()*.4)*k, a:.3+Math.random()*.42,
+        tw:Math.random()*6.28, sw:.5+Math.random()*.9, v:Math.floor(Math.random()*4)};
+    }
+    return {x:Math.random()*S, y:(y===undefined? Math.random()*S : y),
+      r:(2+Math.random()*4.5)*k, s:Math.max(.07,(.18+Math.random()*.55)*k), d:(Math.random()-.5)*.35*k,
+      a:.2+Math.random()*.4, tw:Math.random()*6.28};
+  }
   for(i=0;i<N;i++) P.push(mk());
+  var last=Date.now();
   function step(){
+    var now=Date.now(), dt=1;
+    if (TOMBE){ dt=(now-last)/16.667; if(!(dt>0)) dt=1; if(dt>4) dt=4; }   /* neige et pétales tombent au même rythme quel que soit le lecteur */
+    last=now;
     ctx.clearRect(0,0,S,S);
     for(var j=0;j<N;j++){
-      var p=P[j]; p.y-=p.s; p.x+=p.d; p.tw+=.03;
-      if(p.y<-12) P[j]=mk(S+8);
-      var al=p.a*(0.62+0.38*Math.sin(p.tw));
+      var p=P[j], al;
+      if (SNOW){
+        p.tw+=.03*dt; p.y+=p.s*dt; p.x+=(p.d+Math.sin(p.tw*p.sw)*.45*k)*dt;
+        if(p.y>S+12 || p.x>S+14){ P[j]=mk(-10); continue; }
+        al=p.a*(0.8+0.2*Math.sin(p.tw*1.7));
+      } else if (PET){
+        p.tw+=.022*dt; p.y+=p.s*dt; p.x+=(p.d+Math.sin(p.tw*p.sw)*.9*k)*dt;
+        if(p.y>S+20 || p.x>S+24){ P[j]=mk(-16); continue; }
+        ctx.globalAlpha=p.a;
+        ctx.drawImage(pets[(p.v+Math.floor(p.tw*.7))%4], p.x-p.r, p.y-p.r, p.r*2, p.r*2);
+        continue;
+      } else {
+        p.y-=p.s; p.x+=p.d; p.tw+=.03;
+        if(p.y<-12) P[j]=mk(S+8);
+        al=p.a*(0.62+0.38*Math.sin(p.tw));
+      }
       if (spr){ ctx.globalAlpha=al; ctx.drawImage(spr, p.x-p.r*2.4, p.y-p.r*2.4, p.r*4.8, p.r*4.8); }
       else { ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.283); ctx.fillStyle='rgba(255,205,100,'+al.toFixed(3)+')';
         ctx.shadowColor='rgba(255,190,80,.9)'; ctx.shadowBlur=18; ctx.fill(); ctx.shadowBlur=0; }
@@ -1216,12 +1853,332 @@ var PANEL='assets/gold-panel.jpg', panelOk=false, DECOR='assets/currency-panel.j
   nd.src='https://mgqfgevbtjsfoxjogvcq.supabase.co/storage/v1/object/public/vitrine-assets/night-decor.jpg';
 })();
 
+/* ── récits en photos (plein écran) : un seul lecteur pour deux pages — le récit de la fête en cours et la page BIJOUX.
+      Les photos sont de même origine ; une page n'entre dans la boucle que si TOUTES ses photos ont chargé.
+      Chaque photo monte par-dessus la précédente (jamais de noir) ; sur l'écran LED, opacité seule. ── */
+var PETIT = LOWFX ? '/s/' : '/';          /* écran LED : les mêmes photos en 640 px (dossier s/), deux fois plus légères en mémoire */
+function Recit(nom, id){ this.nom=nom; this.root=document.getElementById(id); this.T=[]; this.ok=false; this.def=null; this.sec=16; this.id=''; }
+Recit.prototype.charge = function(def, id, tempo){
+  var self=this, root=this.root, host=root.querySelector('.rc-imgs'), ims=[], got=0, n=def.im.length, h='', i, f1;
+  this.def=def; this.id=id; this.f=(tempo||def.sec)/def.sec; this.sec=Math.round(def.sec*this.f);
+  root.className=root.className.replace(/\s*\bva\b/g,'');
+  if (def.bas && !/\bbas\b/.test(root.className)) root.className+=' bas';      /* photos du décor maison : la fin se range sous le comptoir */
+  for(i=0;i<def.l.length;i++) h+='<div class="rc-l'+(def.l[i][3]===1 ? ' rc-or' : (def.l[i][3]===2 ? ' rc-et' : ''))+'">'+def.l[i][0]+'</div>';
+  root.querySelector('.rc-ls').innerHTML=h;
+  if (def.f){ f1=root.querySelector('.rc-fin');
+    f1.querySelector('.rc-f1').innerHTML=def.f[0]; f1.querySelector('.rc-f2').innerHTML=def.f[1]; f1.querySelector('.rc-f3').innerHTML=def.f[2]; }
+  for(i=0;i<n;i++){ (function(i){
+    var im=new Image();
+    im.onload=function(){ ims[i]=im; got++;
+      if(got===n){ for(var j=0;j<n;j++){ ims[j].alt=''; host.appendChild(ims[j]); } self.ok=true; } };
+    im.src='assets/'+def.dossier+PETIT+def.p+'-'+(i+1)+'-'+def.im[i]+'.jpg';
+  })(i); }
+};
+Recit.prototype.raz = function(){
+  var r=this.root, ims=r.querySelectorAll('.rc-imgs img'), ls=r.querySelectorAll('.rc-l, .rc-f'), j;
+  for(j=0;j<ims.length;j++) ims[j].className='';
+  if (/\bva\b/.test(r.className)) r.className=r.className.replace(/\s*\bva\b/g,'');
+  for(j=0;j<ls.length;j++){ ls[j].style.transition='none'; ls[j].style.opacity='0'; ls[j].style.transform=''; }
+};
+Recit.prototype.stop = function(){
+  var self=this, i; for(i=0;i<this.T.length;i++) clearTimeout(this.T[i]); this.T=[];
+  setTimeout(function(){ if(cur!==self.nom) self.raz(); }, 1300);       /* une fois la page éteinte : tout revient au départ */
+};
+Recit.prototype.joue = function(){
+  var self=this, d=this.def, r=this.root, f=this.f, i, j;
+  for(i=0;i<this.T.length;i++) clearTimeout(this.T[i]); this.T=[];
+  if(!d) return;
+  var ims=r.querySelectorAll('.rc-imgs img'), ls=r.querySelectorAll('.rc-l'), fins=r.querySelectorAll('.rc-f'), n=ims.length, on='on'+(LOWFX ? '' : ' kb');
+  this.raz();
+  if(n) ims[0].className=on;
+  function at(sec, fn){ self.T.push(setTimeout(function(){ if(cur===self.nom) fn(); }, Math.round(sec*f*1000))); }
+  function img(k){ return function(){ ims[k].className=on;
+    self.T.push(setTimeout(function(){ if(cur===self.nom) ims[k-1].className=''; }, 1500)); }; }
+  function tin(el, dy){ return function(){ MO.animate(el, LOWFX ? {opacity:[0,1]} : {y:[dy,0], opacity:[0,1]}, {duration:.9}); }; }
+  function tout(el){ return function(){ MO.animate(el, {opacity:[1,0]}, {duration:.6}); }; }
+  for(j=1;j<n;j++) at(d.ti[j]!==undefined ? d.ti[j] : j*(d.fin/Math.max(1,n-1)), img(j));
+  for(j=0;j<ls.length && j<d.l.length;j++){ at(d.l[j][1], tin(ls[j], d.l[j][3] ? 30 : 26)); at(d.l[j][2], tout(ls[j])); }
+  for(j=0;j<fins.length;j++) at(d.fin+.25*j, tin(fins[j], 30));
+  at(d.fin, function(){ r.className+=' va'; });      /* la fin est à l'écran : la lumière part du premier titre (8 carats) */
+};
+
+/* le récit de la fête en cours (la première des fêtes du moment qui en a un) */
+var RECIT = new Recit('recit', 'sc-recit');
+(function(){ var i; for(i=0;i<FL.length;i++) if(FL[i].f.recit){ RECIT.charge(FL[i].f.recit, FL[i].f.id, FL[i].f.recit.sec*CFG.recitSec/16); break; } })();
+
+/* BIJOUX — page permanente : vieil or sur le comptoir, les trois gestes de l'estimation, puis l'offre et l'échelle des carats.
+   Le cours de l'or fin est rappelé, nommé comme tel : c'est la référence du jour, pas un prix de rachat. */
+var BIJOUX = {dossier:'bijoux', p:'bijoux', im:['vieil-or','loupe','pierre','balance','comptoir'], ti:[0,7.6,9.9,12.2,14.6],
+  l:[['Cassé, dépareillé, démodé.',0.5,4.0],['Et toujours en or.',4.4,7.2,1],['Examiné.',7.8,9.7,2],['Contrôlé.',10.1,12.0,2],['Pesé.',12.4,14.3,2]], fin:15.0, sec:25};
+/* Durées (31.12.2026, demande de Farzad : plus de temps pour lire) : les phrases restent un quart de temps de plus, et la fin —
+   l'offre, l'échelle des carats — reste 10 secondes : le temps que la lumière passe sur chaque titre, de 8 à 24 carats. */
+var BJ = new Recit('bijoux', 'sc-bijoux');
+if (CFG.bijoux) BJ.charge(BIJOUX, 'bijoux', CFG.bijouxSec);
+function bijouxCours(){
+  var e=document.getElementById('bj-or'); if(!e) return;
+  e.textContent = goldFresh() ? ('COURS DU JOUR · OR FIN 999.9 · '+f2(model.xau/1000)+' CHF/g') : '';
+}
+
+/* ── emplacement FILM (permanent) : déposer assets/film.mp4 (carré, H.264, muet) et changer version.json.
+      Présent ET lisible → il entre dans la boucle ; sinon la vitrine l'ignore, sans écran noir. ── */
+var FILM=(function(){ var m=/[?&]film=([\w.\/-]+)/.exec(location.search); return m ? m[1] : 'assets/film.mp4'; })(), filmOk=false, filmSec=0;
+(function(){
+  var v=document.getElementById('fl-v'); if(!v || !window.fetch) return;
+  fetch(FILM, {method:'HEAD', cache:'no-store'}).then(function(r){
+    if(!r.ok) return;
+    v.muted=true;
+    var po=new Image();                          /* affiche facultative (même nom, .jpg) : jamais de fond noir si la lecture tarde */
+    po.onload=function(){ document.getElementById('sc-film').style.backgroundImage="url('"+po.src+"')"; };
+    po.src=FILM.replace(/\.[a-z0-9]+$/i, '.jpg');
+    v.addEventListener('loadeddata', function(){ var d=v.duration; if(d>1 && d<3600){ filmSec=Math.min(CFG.filmMaxSec, Math.ceil(d)); filmOk=true; } });
+    v.addEventListener('error', function(){ filmOk=false; });
+    v.preload='auto'; v.src=FILM; if(v.load) v.load();
+  })['catch'](function(){});
+})();
+function filmStop(){ var v=document.getElementById('fl-v'); v.onended=null; try{ v.pause(); }catch(e){} }
+function filmPlay(){
+  var v=document.getElementById('fl-v'), dead=false;
+  function fail(){ if(dead) return; dead=true; filmOk=false; if(cur==='film') skipScene(); }   /* ne se lit pas ici → plus jamais proposé */
+  function done(){ if(dead) return; dead=true; if(cur==='film') skipScene(); }
+  v.onended=done;
+  try{ v.currentTime=0; var p=v.play(); if(p && p['catch']) p['catch'](function(){ setTimeout(fail,0); }); }
+  catch(e){ setTimeout(fail,0); return; }
+  setTimeout(function(){ if(cur==='film' && !dead && !(v.currentTime>0.15)) fail(); }, 3500);
+}
+
+/* ── la guirlande (Noël, Nouvel An) : festons + lumières en trois groupes décalés, opacité seule ── */
+(function(){
+  var host=document.getElementById('guirl'); if(!host || !/\bguirl\b/.test(document.body.className)) return;
+  var n=23, x0=196, x1=1904, st=(x1-x0)/(n-1), hi=58, lo=76, i, x, h='', d='M'+x0+' '+hi;
+  for(i=0;i<n;i++){
+    x=x0+i*st;
+    if (i>0 && i%2===0) d+=' Q'+(x-st).toFixed(1)+' '+(2*lo-hi)+' '+x.toFixed(1)+' '+hi;
+    h+='<i class="gl g'+(1+i%3)+(i%4===1?' b':'')+'" style="left:'+x.toFixed(1)+'px;top:'+(i%2 ? lo+3 : hi)+'px"><b></b></i>';
+  }
+  host.innerHTML='<svg viewBox="0 0 2100 130"><path d="'+d+'" fill="none" stroke="rgba(255,214,106,.5)" stroke-width="3"/></svg>'+h;
+})();
+/* ── l'emblème de la fête sur le filet d'entête ── */
+(function(){
+  var EMBL={
+    etoile:'<path d="M42 0L47 37L84 42L47 47L42 84L37 47L0 42L37 37Z" fill="#ffe9a8"/><path d="M42 24L44.6 39.4L60 42L44.6 44.6L42 60L39.4 44.6L24 42L39.4 39.4Z" fill="#fffaf0"/>',
+    rosace:'<g fill="#ffe9a8"><path id="rz" d="M42 42C35 31 35 14 42 3C49 14 49 31 42 42Z"/><path d="M42 42C35 31 35 14 42 3C49 14 49 31 42 42Z" transform="rotate(45 42 42)"/><path d="M42 42C35 31 35 14 42 3C49 14 49 31 42 42Z" transform="rotate(90 42 42)"/><path d="M42 42C35 31 35 14 42 3C49 14 49 31 42 42Z" transform="rotate(135 42 42)"/><path d="M42 42C35 31 35 14 42 3C49 14 49 31 42 42Z" transform="rotate(180 42 42)"/><path d="M42 42C35 31 35 14 42 3C49 14 49 31 42 42Z" transform="rotate(225 42 42)"/><path d="M42 42C35 31 35 14 42 3C49 14 49 31 42 42Z" transform="rotate(270 42 42)"/><path d="M42 42C35 31 35 14 42 3C49 14 49 31 42 42Z" transform="rotate(315 42 42)"/></g><circle cx="42" cy="42" r="7" fill="#fffaf0"/>',
+    croissant:'<path d="M54 6A37 37 0 1 0 54 78A29 29 0 1 1 54 6Z" fill="#ffe9a8"/>',
+    oeuf:'<path d="M42 5C59 5 69 31 69 50C69 67 57 79 42 79C27 79 15 67 15 50C15 31 25 5 42 5Z" fill="#ffe9a8"/><path d="M17 46Q29.5 37 42 46T67 46" fill="none" stroke="#b8860b" stroke-width="4"/>',
+    coeur:'<path d="M42 76C10 52 5 31 19 18C29 9 40 15 42 26C44 15 55 9 65 18C79 31 74 52 42 76Z" fill="#ffe9a8"/>',
+    croix:'<path d="M32 10h20v22h22v20H52v22H32V52H10V32h22z" fill="#ffe9a8"/>'
+  }, i, e=null;
+  for(i=0;i<FL.length && !e;i++) e=FL[i].f.embl||null;
+  if (e && EMBL[e]) document.getElementById('etoile').innerHTML='<svg viewBox="0 0 84 84">'+EMBL[e]+'</svg>';
+})();
+
+/* ── LE FEU D'OR : au passage du Nouvel An et de Norouz. Tout en or (champagne, or, ambre), dans le cadre.
+      Sur l'écran LED : petit canevas, particules pré-dessinées, peu d'éclats à la fois. Il s'arrête et s'efface seul. ── */
+var FEUX = (function(){
+  var cv=document.getElementById('fw');
+  if (!cv || !cv.getContext) return {tire:function(){}, actif:function(){ return false; }};
+  var ctx=cv.getContext('2d'), S = LOWFX ? Math.round((FORCE||576)*1992/2100) : 1992, k=S/1992;
+  cv.width=S; cv.height=S;
+  var COL = LOWFX ? [[255,236,168],[255,212,100],[244,172,72]] : [[255,250,232],[255,215,106],[255,176,72]], spr=[], i;
+  for(i=0;i<3;i++){
+    var c=document.createElement('canvas'); c.width=32; c.height=32;
+    var x=c.getContext('2d'), g=x.createRadialGradient(16,16,0,16,16,16), q=COL[i];
+    g.addColorStop(0, LOWFX ? 'rgba('+q[0]+','+q[1]+','+q[2]+',1)' : 'rgba(255,255,255,1)'); g.addColorStop(.28,'rgba('+q[0]+','+q[1]+','+q[2]+',.95)');
+    g.addColorStop(.62,'rgba('+q[0]+','+q[1]+','+q[2]+',.32)'); g.addColorStop(1,'rgba('+q[0]+','+q[1]+','+q[2]+',0)');
+    x.fillStyle=g; x.fillRect(0,0,32,32); spr.push(c);
+  }
+  var P=[], R=[], on=false, fin=0, t0=0, prochain=0, last=0, MAXP = LOWFX ? 240 : 640, NB = LOWFX ? 40 : 100, GR = LOWFX ? 2.1 : 1;      /* écran LED : moins d'étincelles, mais plus grosses */
+  function eclate(px, py){
+    var type=Math.random(), v0=(LOWFX ? 8+Math.random()*5 : 9+Math.random()*6)*k, col=Math.floor(Math.random()*3), saule=type>.78, j, a, v;
+    for(j=0;j<NB && P.length<MAXP;j++){
+      a=Math.random()*6.2832;
+      v = type<.3 ? v0*(.93+Math.random()*.09) : v0*Math.sqrt(Math.random());          /* anneaux, chrysanthèmes, saules */
+      P.push({x:px, y:py, vx:Math.cos(a)*v, vy:Math.sin(a)*v, l:0, m:(saule ? 96 : 60)+Math.random()*34, r:(saule ? 6 : 7.5)*k*GR,
+              c:(saule ? 1 : (Math.random()<.22 ? 0 : col)), g:(saule ? .13 : .085)*k, f:(saule ? .978 : .966)});
+    }
+    P.push({x:px, y:py, vx:0, vy:0, l:0, m:10, r:150*k, c:0, g:0, f:1, z:1});          /* l'éclair de l'explosion */
+  }
+  function pas(){
+    if(!on) return;
+    var now=Date.now(), dt=(now-last)/16.667, t=(now-t0)/1000, reste=(fin-now)/1000, j, p, a, cote;
+    if(!(dt>0)) dt=1; if(dt>3) dt=3; last=now;
+    ctx.globalCompositeOperation='destination-out'; ctx.globalAlpha=1;
+    ctx.fillStyle='rgba(0,0,0,'+(LOWFX ? .30 : .19)+')'; ctx.fillRect(0,0,S,S);          /* les traînées s'effacent */
+    ctx.globalCompositeOperation = LOWFX ? 'source-over' : 'lighter';
+    if (reste>0 && now>=prochain){
+      cote=Math.random();                                                            /* sur les côtés : le vœu reste lisible au centre */
+      R.push({x:S*(cote<.5 ? .06+Math.random()*.18 : .76+Math.random()*.18), y:S*.99,
+              ty:S*(.13+Math.random()*.29), vy:-(27+Math.random()*8)*k});
+      prochain = now + ((t<16 || reste<10) ? 240+Math.random()*360 : 750+Math.random()*950) * (LOWFX ? 1.5 : 1);
+    }
+    for(j=R.length-1;j>=0;j--){
+      p=R[j]; p.y+=p.vy*dt; p.vy*=Math.pow(.987,dt);
+      ctx.globalAlpha=.85; ctx.drawImage(spr[1], p.x-9*k, p.y-9*k, 18*k, 18*k);
+      if (p.y<=p.ty || p.vy>-3*k){ eclate(p.x, p.y); R.splice(j,1); }
+    }
+    for(j=P.length-1;j>=0;j--){
+      p=P[j]; p.l+=dt;
+      if (p.l>=p.m){ P.splice(j,1); continue; }
+      a=1-p.l/p.m;
+      if (LOWFX && a<.2 && !p.z){ P.splice(j,1); continue; }      /* écran LED : une étincelle s'éteint net, sans point gris */
+      if (p.z){ ctx.globalAlpha=a*.5; ctx.drawImage(spr[0], p.x-p.r, p.y-p.r, p.r*2, p.r*2); continue; }
+      p.vx*=Math.pow(p.f,dt); p.vy=p.vy*Math.pow(p.f,dt)+p.g*dt; p.x+=p.vx*dt; p.y+=p.vy*dt;
+      ctx.globalAlpha = a<.35 ? a*2.2*(.55+.45*Math.sin(p.l*1.9+p.x)) : Math.min(1, a*1.25);      /* elles scintillent avant de s'éteindre */
+      ctx.drawImage(spr[p.c], p.x-p.r, p.y-p.r, p.r*2, p.r*2);
+    }
+    ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
+    if (reste<=0 && !P.length && !R.length){ ctx.clearRect(0,0,S,S); cv.style.display='none'; on=false; return; }
+    requestAnimationFrame(pas);
+  }
+  function tire(sec){
+    var now=Date.now();
+    fin=Math.max(fin, now+sec*1000);
+    if(on) return;
+    on=true; t0=now; last=now; prochain=now+250; P=[]; R=[];
+    ctx.clearRect(0,0,S,S); cv.style.display='block'; requestAnimationFrame(pas);
+  }
+  return {tire:tire, actif:function(){ return on; }};
+})();
+
+/* ── chiffres en cellules de largeur fixe (compte à rebours) : rien ne bouge quand un chiffre change ;
+      hors écran LED, le chiffre qui change descend comme sur un tableau ── */
+function Cells(el){ this.el=el; this.txt=null; }
+Cells.prototype.set = function(txt, roule){
+  if (txt===this.txt) return;
+  var el=this.el, old=this.txt, i, h='', c, cell, g, ng, sh;
+  if (!old || old.length!==txt.length || el.children.length!==txt.length){
+    for(i=0;i<txt.length;i++){ c=txt.charAt(i); h += (c===':') ? '<span class="odp">:</span>' : '<span class="od"><span class="g">'+c+'</span></span>'; }
+    el.innerHTML=h; this.txt=txt; return;
+  }
+  for(i=0;i<txt.length;i++){
+    c=txt.charAt(i); if (c===old.charAt(i)) continue;
+    cell=el.children[i]; if(!cell || cell.className!=='od') continue;
+    while (cell.children.length>1) cell.removeChild(cell.firstChild);
+    g=cell.firstChild;
+    if (!roule || LOWFX || !MO.lib){ g.textContent=c; continue; }
+    ng=document.createElement('span'); ng.className='g'; ng.textContent=c; cell.appendChild(ng);
+    sh=Math.round((parseFloat(getComputedStyle(el).fontSize)||100)*.5);
+    MO.animate(g, {y:[0,sh], opacity:[1,0]}, {duration:.4, onComplete:(function(x){ return function(){ if(x.parentNode && x.parentNode.children.length>1) x.parentNode.removeChild(x); }; })(g)});
+    MO.animate(ng, {y:[-sh,0], opacity:[0,1]}, {duration:.5, spring:true});
+  }
+  this.txt=txt;
+};
+
+/* ── L'AFFICHE DE FÊTE : photo (celle de la fête, sinon la rade seule, sinon une nuit sobre), vœu, date, décompte ── */
+var AFI = {}, AFN = 0, afT = null, CDC = null, NTC = null, LJET = 1320;      /* sous le sommet du Jet d'eau, une ligne centrée ne dépasse pas 1320 px */
+function afficheCharge(F){
+  var id=F.f.id, u='assets/fetes'+PETIT+(F.f.img||id)+'.jpg', rade='assets/fetes'+PETIT+'rade.jpg', im;
+  if (AFI[id]!==undefined) return;
+  AFI[id]='';
+  im=new Image();
+  im.onload=function(){ AFI[id]=u; if(cur==='affiche') afficheImage(); };
+  im.onerror=function(){ var r=new Image(); r.onload=function(){ AFI[id]=rade; if(cur==='affiche') afficheImage(); }; r.src=rade; };
+  im.src=u;
+}
+function afficheImage(){
+  var F=FL[AFN]||FL[0], el=document.getElementById('af-im'), u=F ? AFI[F.f.id] : '';
+  if (!u){ el.className=''; return; }
+  if (el.getAttribute('data-u')!==u){ el.style.backgroundImage="url('"+u+"')"; el.setAttribute('data-u', u); }
+  el.className='ok';
+}
+function ajuste(el, max, min, large){ var fs=max; el.style.fontSize=fs+'px'; while (el.offsetWidth>large && fs>min){ fs-=6; el.style.fontSize=fs+'px'; } }
+function afficheStop(){ if(afT){ clearInterval(afT); afT=null; } }
+function afficheFill(n){
+  var F=FL[n||0]||FL[0]; if(!F) return;
+  AFN = FL[n||0] ? (n||0) : 0;
+  F.avant = Date.now() < F.m.getTime();
+  var X=feteTexte(F), sc=SC.affiche, k=document.getElementById('af-k'), o=document.getElementById('af-o'), h=document.getElementById('af-h'),
+      e=document.getElementById('af-e'), q=document.getElementById('af-q'), i, s='', tuiles=!!(F.f.cd && F.avant), deux=false;
+  afficheStop(); afficheCharge(F); afficheImage();
+  sc.className = sc.className.replace(/\s*\b(natif|deux|cdon|kb)\b/g,'') + (X.o ? ' natif' : '') + (tuiles ? ' cdon' : '');
+  if (tuiles && X.q && /^(dans |c’est demain|demain)/.test(X.q[0])) X.q=null;      /* les tuiles le disent déjà */
+  k.textContent=X.k; ajuste(k, 50, 30, 1840);
+  o.textContent=X.o; o.className='or'+(X.of ? ' '+X.of : ''); if(X.o) ajuste(o, 176, 96, 1500);
+  h.className='or'+(X.num ? ' num' : '');
+  if (X.o){                                      /* sous le vœu dans son écriture : français · anglais sur une ligne si elle tient
+                                                    à gauche du Jet d'eau (1320 px), sinon l'un sous l'autre */
+    h.textContent = X.h+(X.e ? ' · '+X.e : ''); ajuste(h, 78, 66, LJET);
+    if (X.e && h.offsetWidth>LJET){ deux=true; h.textContent=X.h; sc.className+=' deux'; }
+    ajuste(h, 78, 44, LJET);
+    e.textContent = deux ? X.e : ''; if(deux) ajuste(e, 70, 40, LJET);
+  } else {
+    h.textContent=X.h; ajuste(h, X.num ? 330 : 214, 44, X.num ? 1500 : 1740);
+    e.textContent=X.e; ajuste(e, 80, 40, LJET);
+  }
+  if (X.q){ q.className='bi'; q.innerHTML='<i class="l1">'+X.q[0]+'</i><i class="l2">'+X.q[1]+'</i>'; }
+  else if (X.l && X.l.length){
+    for(i=0;i<X.l.length;i++) s+='<i'+(i===0 ? ' class="on"' : '')+(/[\u0590-\u06FF]/.test(X.l[i]) ? ' dir="rtl"' : '')+'>'+X.l[i]+'</i>';
+    q.className='lg'; q.innerHTML=s;
+    afT=setInterval(function(){                 /* les autres langues passent une à une, en fondu */
+      var is=q.getElementsByTagName('i'), a=0, j; if(!is.length) return;
+      for(j=0;j<is.length;j++) if(is[j].className==='on'){ a=j; is[j].className=''; }
+      is[(a+1)%is.length].className='on';
+    }, 2400);
+  } else { q.className=''; q.innerHTML=''; }
+  if (tuiles) cdMaj(F.m.getTime()-Date.now());
+  if (!LOWFX){ void sc.offsetWidth; sc.className+=' kb'; }
+}
+(function(){ var i; for(i=0;i<FL.length && i<2;i++) afficheCharge(FL[i]); })();      /* les photos des fêtes du moment, dès le départ */
+/* le compte à rebours : tuiles de l'affiche (jours · heures · minutes · secondes) et chiffres géants de la nuit */
+function cdMaj(ms){
+  if(!CDC){ var g=document.getElementById('af-cd'), b=g.getElementsByTagName('b'); CDC={g:g, j:new Cells(b[0]), h:new Cells(b[1]), m:new Cells(b[2]), s:new Cells(b[3])}; }
+  var s=Math.max(0, Math.ceil(ms/1000)), j=Math.floor(s/86400), r=(cur==='affiche'), c, is;
+  CDC.j.set(String(j), r); CDC.h.set(pad2(Math.floor(s%86400/3600)), r); CDC.m.set(pad2(Math.floor(s%3600/60)), r); CDC.s.set(pad2(s%60), r);
+  c='cdg'+(j===0 ? ' j0' : ''); if (CDC.g.className!==c) CDC.g.className=c;
+  if (CDC.un!==(j===1)){ CDC.un=(j===1); is=CDC.g.getElementsByTagName('i');          /* « 1 jour », pas « 1 jours » */
+    if(is.length>1){ is[0].textContent = j===1 ? 'jour' : 'jours'; is[1].textContent = j===1 ? 'day' : 'days'; } }
+}
+function ntMaj(ms){
+  var el=document.getElementById('sc-night'), s=Math.max(0, Math.ceil(ms/1000)), h=Math.floor(s/3600), k, c;
+  if(!NTC) NTC=new Cells(document.getElementById('nt-cd'));
+  NTC.set(s<=60 ? String(s) : (h>0 ? h+':'+pad2(Math.floor(s%3600/60))+':'+pad2(s%60) : pad2(Math.floor(s/60))+':'+pad2(s%60)), true);
+  k = s<=60 ? ' s60' : (h>0 ? '' : ' m60');           /* plus on approche, plus les chiffres grandissent */
+  c = el.className.replace(/\s*\b[sm]60\b/g,'') + k;
+  if (c!==el.className) el.className=c;
+}
+/* quatre fois par seconde : le décompte, le passage (feu d'or, grande annonce), et l'attente de la boucle en journée */
+var FKEY = '', HOLD = false, NMODE = '';
+function feteTick(){
+  var F=FL[0], now, ms, since, k, i, G, nuitOn, tenir, prem;
+  if(!F) return;
+  now=Date.now(); ms=F.m.getTime()-now; since=-ms/1000; k='';
+  for(i=0;i<FL.length;i++){ FL[i].avant = FL[i].m.getTime()>now; k+=FL[i].avant ? 'a' : 'j'; }
+  k += ms>0 ? '' : (since<CFG.feuxSec ? 'f' : (since<CFG.revMin*60 ? 'r' : ''));
+  if (k!==FKEY){                                 /* une fête vient de commencer (ou l'annonce de nuit se termine) : tout se met à jour */
+    prem=(FKEY===''); FKEY=k;
+    if(!prem){ nightCheck(); renderTicker(); if(cur==='affiche') afficheFill(AFN); }
+  }
+  G=FL[AFN];                                     /* les tuiles suivent la fête dont l'affiche est à l'écran */
+  if (cur==='affiche' && G && G.f.cd && G.avant) cdMaj(G.m.getTime()-now);
+  if (NMODE==='cd' && ms>0) ntMaj(ms);
+  if (F.f.feux && ms<=0 && since<CFG.feuxSec && !FEUX.actif()) FEUX.tire(CFG.feuxSec-since);
+  if (NMODE==='rev' && F.f.feux && CFG.feuxRappelSec && since>=CFG.feuxSec+30 && Math.floor(since)%CFG.feuxRappelSec===0 && !FEUX.actif()) FEUX.tire(14);
+  nuitOn=/\bon\b/.test(document.getElementById('sc-night').className);
+  tenir = !!F.f.feux && !nuitOn && ((ms>0 && ms<=70000) || (ms<=0 && since<CFG.feuxSec));
+  if (tenir && !HOLD){ HOLD=true; if(cyT){ clearTimeout(cyT); cyT=null; } cyNext=null; show('affiche', 0); }
+  else if (!tenir && HOLD){ HOLD=false; cycle(); }
+}
+/* une fête commence ou s'achève : la vitrine se recharge pour changer de décor — seulement si le réseau répond */
+var rechT = 0;
+function rechargeSiEnLigne(){
+  var now=Date.now(), d;
+  if (now-rechT<120000 || /[?&]fete=/.test(location.search) || !window.fetch) return;
+  rechT=now;
+  fetch('version.json?t='+now, {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('hors ligne'); return r.json(); })
+    .then(function(){
+      if (!TOFF){ location.reload(); return; }
+      d=new Date();                              /* en aperçu (?date=) : on repart à la date simulée du moment */
+      location.replace(location.href.replace(/([?&]date=)[^&#]*/, '$1'+dayKey(d)+'T'+pad2(d.getHours())+':'+pad2(d.getMinutes())+':'+pad2(d.getSeconds())));
+    })['catch'](function(){});
+}
+
 /* ═══════════ MOTEUR DE SCÈNES : la page des taux revient toutes les deux scènes ═══════════ */
 var SC={rates:document.getElementById('sc-rates'), gold:document.getElementById('sc-gold'),
         media:document.getElementById('sc-media'), msg:document.getElementById('sc-msg'),
         goldpanel:document.getElementById('sc-goldpanel'), billets:document.getElementById('sc-billets'),
-        stamp:document.getElementById('sc-stamp')};
-var FULLB={goldpanel:1,billets:1,stamp:1};
+        stamp:document.getElementById('sc-stamp'), affiche:document.getElementById('sc-affiche'),
+        recit:document.getElementById('sc-recit'), bijoux:document.getElementById('sc-bijoux'),
+        film:document.getElementById('sc-film')};
+var FULLB={goldpanel:1,billets:1,stamp:1,affiche:1,recit:1,bijoux:1,film:1};
 var cur='rates';
 function enter(name){
   if (LOWFX && !MO.lib) return;
@@ -1235,14 +2192,26 @@ function enter(name){
   } else if (name==='msg'){
     var ws=document.querySelectorAll('#sc-msg .wgrid span'), k;
     for(k=0;k<ws.length;k++) MO.animate(ws[k], kf(10), {duration:.6, delay:.05*k});
+  } else if (name==='affiche'){
+    var as=document.querySelectorAll('#af-k, #af-o, #af-h, #af-e, #af-q, #sc-affiche.cdon .cdu, #af-crest, #sc-affiche .sig'), q;
+    for(q=0;q<as.length;q++) MO.animate(as[q], kf(q<5 ? 18 : 12), {duration:.8, delay:.08*q});
   }
 }
-function show(name){
+function show(name, arg){
+  var prev=cur;
   if(SC[cur]) SC[cur].classList.remove('on');
   cur=name; if(SC[cur]) SC[cur].classList.add('on');
+  if(prev==='recit' && name!=='recit') RECIT.stop();
+  if(prev==='bijoux' && name!=='bijoux') BJ.stop();
+  if(prev==='film' && name!=='film') filmStop();
+  if(prev==='affiche') afficheStop();
+  if(name==='affiche') afficheFill(arg||0);
   document.body.className = document.body.className.replace(/\b(gpon|goldon)\b/g,'').replace(/\s+/g,' ').trim()
     + (FULLB[name] ? ' gpon' : (name==='gold' ? ' goldon' : ''));
   enter(name);
+  if(name==='recit') RECIT.joue();
+  if(name==='bijoux'){ bijouxCours(); BJ.joue(); }
+  if(name==='film') filmPlay();
   if(name==='gold'){ setTimeout(drawWire, 500); renderWeek(); }
   if(name==='media'){ var fr=document.getElementById('mframe'); fr.innerHTML='';
     document.querySelector('#mcap .t').textContent=MEDIA.cap;
@@ -1253,25 +2222,59 @@ function buildSeq(){
   var hook = decorOk ? 'billets' : (mediaOk ? 'media' : null);
   var gOK = goldFresh();
   var panel = (gOK && panelOk) ? 'goldpanel' : (gOK ? 'gold' : null);
-  var gold = gOK ? 'gold' : null;
-  var raw = classic
-    ? [[hook,CFG.hookSec],['rates',CFG.ratesSec],[gold,CFG.goldSec],[panel,CFG.panelSec],['msg',CFG.msgSec],['stamp',CFG.stampSec]]
-    : [['rates',CFG.ratesSec],[hook,CFG.hookSec],[panel,CFG.panelSec],
-       ['rates',CFG.ratesAgainSec],[gold,CFG.goldSec],['msg',CFG.msgSec],
-       ['rates',CFG.ratesAgainSec],['stamp',CFG.stampSec]];
-  var seq=[], i;
-  for(i=0;i<raw.length;i++){ if(!raw[i][0]) continue; if(seq.length && seq[seq.length-1][0]===raw[i][0]) continue; seq.push(raw[i]); }
+  var gold = (gOK && panel!=='gold') ? 'gold' : null;
+  /* Fête en cours : son affiche ouvre la boucle, son récit suit, une seconde fête garde sa propre affiche ; « Bienvenue » s'efface.
+     La page bijoux est de toutes les boucles. Film : il prend la première place. Les taux reviennent toutes les deux scènes
+     (après chaque scène longue).
+     Hors fête, sans film et sans bijoux : exactement la séquence de la v4.0.1. */
+  var F = FL[0] || null;
+  var H=[hook,CFG.hookSec], PN=[panel,CFG.panelSec], G=[gold,CFG.goldSec], ST=['stamp',CFG.stampSec];
+  var R1=['rates',CFG.ratesSec], R2=['rates',CFG.ratesAgainSec];
+  var film = filmOk ? ['film',filmSec+1] : null;
+  var bij = (CFG.bijoux && BJ.ok) ? ['bijoux',BJ.sec] : null;
+  var rec = null, r;
+  for(r=0;r<FL.length;r++) if(RECIT.ok && RECIT.id===FL[r].f.id) rec=['recit',RECIT.sec];       /* le récit d'une des fêtes en cours */
+  var a0 = F ? ['affiche',CFG.afficheSec,0] : null, a1 = FL[1] ? ['affiche',CFG.afficheSec,1] : null;
+  var pool, raw=[], seq=[], i, n, lg;
+  if (classic) raw = [H,R1,[gold||panel,CFG.goldSec],PN,['msg',CFG.msgSec],ST];
+  else {
+    pool = F ? [film,a0,PN,rec,G,bij,a1,H,ST] : [film,H,PN,G,bij,['msg',CFG.msgSec],ST];
+    for(i=0;i<pool.length;i++) if(pool[i] && pool[i][0]) seq.push(pool[i]);
+    /* les taux reviennent toutes les deux scènes ; une scène longue (récit, bijoux, film) passe seule entre deux pages de taux */
+    for(i=0, n=0; i<seq.length; i++){
+      lg = seq[i][1]>=CFG.longSec;
+      if (i===0) raw.push(R1); else if (n>=2 || (lg && n>0)){ raw.push(R2); n=0; }
+      raw.push(seq[i]); n += lg ? 2 : 1;
+    }
+    seq=[];
+  }
+  for(i=0;i<raw.length;i++){
+    if(!raw[i] || !raw[i][0]) continue;
+    if(seq.length && seq[seq.length-1][0]===raw[i][0] && seq[seq.length-1][2]===raw[i][2]) continue;
+    seq.push(raw[i]);
+  }
   if (seq.length>1 && seq[0][0]==='rates' && seq[seq.length-1][0]==='rates') seq.pop();
+  if (!seq.length) seq=[R1];
   return seq;
 }
+var cyT=null, cyNext=null;
 function cycle(){
+  /* à chaque tour : les fêtes du moment. Une fête commence ou s'achève → la boucle suit tout de suite, et la vitrine
+     se recharge (si le réseau répond) pour changer de décor et de photos. */
+  var L=fetesLe(), ordre=feteOrdre(L);
+  if (ordre!==FCUR){ FL=L; FCUR=ordre; FKEY=''; nightCheck(); renderTicker(); }
+  if (feteCle(L)!==FCLE) rechargeSiEnLigne();
+  if (HOLD) return;
   var seq=buildSeq(), i=0;
   (function nx(){
-    var s=seq[i%seq.length];
-    show(s[0]); i++;
-    if(i>=seq.length) setTimeout(cycle, s[1]*1000); else setTimeout(nx, s[1]*1000);
+    var s=seq[i%seq.length]; i++;
+    cyNext = (i>=seq.length) ? cycle : nx;
+    cyT = setTimeout(cyNext, s[1]*1000);
+    show(s[0], s[2]);
   })();
 }
+/* passer tout de suite à la scène suivante (film terminé avant l'heure, ou film illisible sur ce lecteur) */
+function skipScene(){ if(cyT){ clearTimeout(cyT); cyT=null; } var f=cyNext; cyNext=null; if(f) f(); }
 
 /* ═══════════ PIED : horaires · places · baromètre (alternance) ═══════════ */
 (function(){
@@ -1306,15 +2309,57 @@ function cycle(){
 })();
 
 /* ═══════════ NUIT 22h–6h & AUBE (jusqu'à l'ouverture) ═══════════ */
+/* jour férié ? (CFG.feries : dates fixes 'MM-JJ' et fêtes mobiles par leur nom) */
+function estFerie(n){
+  var md=pad2(n.getMonth()+1)+'-'+pad2(n.getDate()), y=n.getFullYear(), L=CFG.feries||[], P=paques(y), i, d;
+  var M={'vendredi-saint':plusJ(P,-2), 'lundi-paques':plusJ(P,1), 'ascension':plusJ(P,39), 'lundi-pentecote':plusJ(P,50), 'jeune-genevois':jeuneGenevois(y)};
+  for(i=0;i<L.length;i++){
+    if (L[i]===md) return true;
+    d=M[L[i]]; if (d && d.getMonth()===n.getMonth() && d.getDate()===n.getDate()) return true;
+  }
+  return false;
+}
+var RADEP = null;
 function nightCheck(){
   var n=new Date(), h=n.getHours()+n.getMinutes()/60, day=n.getDay();
   var openH=(day===6)?9:8.5, night=(h>=22||h<6), dawn=(!night && day!==0 && h>=6 && h<openH);
   var el=document.getElementById('sc-night');
-  var t=document.querySelector('.nt-t'), o=document.getElementById('nt-open'), sg=document.querySelector('.nt-s');
+  var t=document.querySelector('.nt-t'), o=document.getElementById('nt-open'), sg=document.querySelector('.nt-s'), u=document.querySelector('.nt-u');
+  /* fête en cours : la vitrine souhaite, la nuit comme à l'aube. Si le moment tombe cette nuit (Nouvel An, Noël, Norouz) :
+     compte à rebours géant, puis la grande annonce jusqu'à la fin de la nuit (CFG.revMin). Jours fériés : pas d'ouverture annoncée. */
+  var F=FL[0]||null, X=null, mode='', ms=0, ferie=estFerie(n), f1, f2, fd;
+  if (F){ F.avant = n.getTime() < F.m.getTime(); X=feteTexte(F); ms=F.m.getTime()-n.getTime(); }
+  if (F && F.f.nuit && !RADEP){ RADEP=new Image(); RADEP.src='assets/fetes'+PETIT+'rade.jpg'; }      /* le décor de la nuit de fête, en cache dès le jour */
+  if (F && F.f.nuit && night){
+    if (ms>0 && ms<=6*3600000) mode='cd';
+    else if (ms<=0 && -ms<CFG.revMin*60000) mode='rev';
+  }
+  NMODE=mode;
+  el.className = el.className.replace(/\s*\b(cd|rev|s60|m60|sans2)\b/g,'') + (mode ? ' '+mode : '') + (mode==='rev' && !X.gros ? ' sans2' : '');
+  if (mode){                                     /* nuit de fête : le décor maison (la rade, le marbre) remplace celui des lingots */
+    fd=document.getElementById('nt-fd');
+    if (fd && !fd.getAttribute('data-u')){ fd.setAttribute('data-u','1'); fd.style.backgroundImage="url('assets/fetes"+PETIT+"rade.jpg')"; }
+  }
   if(night||dawn){
     el.classList.add('on');
-    if(dawn){ t.textContent='BONJOUR GENÈVE · OR FIN 999.9'; o.style.display='block'; o.textContent='OUVERTURE À '+(day===6?'9H00':'8H30'); sg.textContent="L'or s'éveille · Gold awakens"; }
-    else { t.textContent="OR FIN 999.9 · CHF · L'ONCE"; o.style.display='none'; sg.textContent="L'or ne dort jamais · Gold never sleeps"; }
+    if (mode==='cd'){
+      t.textContent = X.nom[0].toUpperCase();
+      u.textContent = (F.m.getHours()===0 && F.m.getMinutes()===0) ? 'AVANT MINUIT · UNTIL MIDNIGHT' : ('À '+pad2(F.m.getHours())+':'+pad2(F.m.getMinutes())+' · HEURE DE GENÈVE');
+      o.style.display='none';
+      ntMaj(ms);
+    } else if (mode==='rev'){
+      f1=document.getElementById('nt-f1'); f2=document.getElementById('nt-f2');
+      t.textContent = dateLongue(n);
+      f1.textContent = X.o || X.court; f1.className = 'or'+(X.o && X.of ? ' '+X.of : '');
+      f2.textContent = X.gros;
+      u.textContent = ((X.o ? X.h+' · ' : '')+X.e).toUpperCase();
+      o.style.display='none';
+    } else {
+      u.textContent='COURS EN DIRECT · LIVE';
+      if(dawn){ t.textContent='BONJOUR GENÈVE · OR FIN 999.9'; o.style.display=ferie?'none':'block'; o.textContent='OUVERTURE À '+(day===6?'9H00':'8H30');
+        sg.textContent = X ? X.voeu : "L'or s'éveille · Gold awakens"; }
+      else { t.textContent="OR FIN 999.9 · CHF · L'ONCE"; o.style.display='none'; sg.textContent = X ? X.voeu : "L'or ne dort jamais · Gold never sleeps"; }
+    }
   } else el.classList.remove('on');
 }
 
@@ -1342,8 +2387,12 @@ backfillToday(); setInterval(backfillToday, 1800000);
 loadRefs(); setInterval(loadRefs, 3600000);
 loadWeek(); setInterval(loadWeek, 3600000);
 nightCheck(); setInterval(nightCheck, 60000);
+feteTick(); setInterval(feteTick, 250);
 setTimeout(cycle, 400);
-window.HX = {version:HX_VERSION, model:function(){return model;}, src:function(){return SRC;}, show:show, poll:poll, motion:MO.lib};
+window.HX = {version:HX_VERSION, model:function(){return model;}, src:function(){return SRC;}, show:show, poll:poll, motion:MO.lib,
+  fetes:function(d){ var L=fetesLe(d), o=[], i; for(i=0;i<L.length;i++) o.push({id:L[i].f.id, avant:L[i].avant, jour:dayKey(L[i].D), moment:L[i].m.toString(), debut:dayKey(L[i].debut), fin:L[i].fin.toString()}); return o; },
+  seq:function(){ return buildSeq(); }, skip:skipScene, feux:function(sec){ FEUX.tire(sec||20); },
+  outils:{paques:paques, norouz:norouzMoment, norouzJour:norouzJour, coucher:coucher, hegire:hegire, fetesLe:fetesLe, texte:feteTexte}};
 </script>
 </body>
 </html>
