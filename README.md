@@ -5,7 +5,7 @@ Contenu 100 % public : taux déjà publiés sur helveticaexchange.ch. Aucun secr
 ## Versions
 | Dossier | Rôle | URL lecteur LED (576×576) |
 |---|---|---|
-| `v4/` | **Production** — « Horlogerie » (08.10.2026) + calendrier des fêtes v4.3 (31.12.2026) | `https://helveticaexchange-commits.github.io/helvetica-vitrine/v4/?px=576` |
+| `v4/` | **Production** — « Horlogerie » (08.10.2026) + calendrier des fêtes v4.3 et journées internationales v4.4 (31.12.2026) | `https://helveticaexchange-commits.github.io/helvetica-vitrine/v4/?px=576` |
 | `v3/` | Ancienne production « Laboratoire » (22.08.2026), conservée pour retour arrière | `…/v3/?px=576` |
 | `v2/` | Variante « Panneau » (21.08.2026) | `…/v2/?px=576` |
 | `index.html` | v1 « LED Edition » (20.08.2026) | `…/?px=576` |
@@ -78,13 +78,23 @@ jamais plus de 27 s sans eux.
 | Civil, chrétien, Genève | `an` 30 déc.–2 janv. · `noel` 23–25 déc. · `paques` Vendredi saint–lundi · `ascension` · `pentecote` · `aout` 31 juil.–1er août · `jeune` (Jeûne genevois) · `escalade` (week-end le plus proche du 12 déc.) · `valentin` · `meres` · `peres` |
 | Iran | `norouz` (2 jours avant l'instant de l'équinoxe → 2 jours après) · `yalda` · `tchahar` (Tchaharchanbé-Souri) · `sizdah` (Sizdah Bedar) |
 | Fêtes juives | `roch` · `kippour` · `soukkot` · `hanoucca` (8 jours) · `pourim` · `pessah` · `chavouot` — elles commencent la veille au coucher du soleil (calculé pour Genève) |
+| Journées internationales (v4.4) | `femmes` 8 mars · `travail` 1er mai · `paix` 21 sept. · `epargne` 31 oct. · `hommes` 19 nov. · `enfance` 20 nov. · `sida` 1er déc. · `droits` 10 déc. — le jour même seulement |
 | Fêtes musulmanes | `ramadan` (début) · `fitr` · `adha` · `hegire` · `mawlid` — dates Umm al-Qura : l'annonce locale peut différer d'un jour, donc ni date ni décompte ; l'Aïd n'est souhaité qu'à partir du jour même |
+
+**Journées internationales (v4.4).** Une affiche le jour même, dans le décor de la maison, avec le nom de la journée en
+français et en anglais et un mot sobre (« à toutes les femmes », « solidaires », « Genève, ville de paix »). Aucune
+offre commerciale, sauf la Journée de l'épargne (« l'or, l'épargne qui dure »). Pas de veille, pas de décompte, pas de
+vœu sur l'écran de nuit. Quand une fête tombe le même jour, la fête passe d'abord ; la boucle porte deux affiches au
+plus, donc si deux fêtes occupent déjà la place la journée cède (5 jours entre 2027 et 2050, par exemple le 10 décembre
+2034 : Hanoucca et l'Escalade). La fête des Pères (1er dimanche de juin) a désormais sa propre photo.
+Ajouter une journée : une ligne dans `FETES` (`rang:3, avant:0, apres:0, jr:1`, la date, les textes) et une photo
+`v4/assets/fetes/<identifiant>.jpg`.
 
 **Vérification indépendante (31.12.2026, v4.3.1).** Les dates calculées par la page pour 2027–2050 ont été comparées,
 fête par fête, à des bibliothèques de calendrier indépendantes : Pâques, Ascension, Pentecôte (dateutil) ; fêtes
 juives (pyluach) ; fêtes musulmanes (table officielle Umm al-Qura, hijridate, plus le calcul direct de la règle) ;
 Norouz, Yalda, Tchaharchanbé-Souri, Sizdah Bedar (jdatetime, convertdate, ephem) ; jours fériés genevois (holidays).
-629 dates, aucun écart. Cette comparaison a fait corriger 41 dates musulmanes (toutes à partir de 2030) que la
+629 dates, aucun écart (821 avec les journées à date fixe de la v4.4). Cette comparaison a fait corriger 41 dates musulmanes (toutes à partir de 2030) que la
 première table, tirée d'ICU, donnait un jour trop tard. Limites : les tables juives et musulmanes s'arrêtent fin
 2050 (les autres fêtes sont calculées sans limite) ; l'instant de Norouz est exact pour 2027, à moins d'une minute
 ensuite ; tout suit l'horloge du lecteur.

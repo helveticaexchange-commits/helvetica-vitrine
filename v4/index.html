@@ -776,7 +776,8 @@ body.nodata #sc-night.cd .nt-v,body.nodata #sc-night.cd .nt-u,body.nodata #sc-ni
    localStorage : derniers taux (36 h max, toujours horodatés à l'écran), historique du jour,
    photo locale de la grille affichée à 19 h, mémoire d'or. Aucune valeur codée en dur. */
 'use strict';
-var HX_VERSION = '4.3.1';   /* 4.3.1 : fêtes musulmanes alignées sur la table officielle Umm al-Qura (41 dates avancées d'un jour, dès 2030)
+var HX_VERSION = '4.4.0';   /* 4.4.0 : journées internationales (femmes, travail, paix, épargne, hommes, enfance, sida, droits de l'homme) · photo de la fête des Pères
+                               4.3.1 : fêtes musulmanes alignées sur la table officielle Umm al-Qura (41 dates avancées d'un jour, dès 2030)
                                4.3.0, 31.12.2026 : calendrier des fêtes (dates et années calculées) · affiches dans le décor maison ·
                               compte à rebours · récits en photos · page bijoux permanente · feu d'or */
 
@@ -981,9 +982,35 @@ var FETES = [
   {id:'meres', rang:2, avant:2, apres:0, decor:'petales', embl:'coeur',
    d:function(y){ return nieme(y,4,0,2); },
    t:{h:'Bonne fête des Mères', e:'Happy Mother’s Day', n:['Fête des Mères','Mother’s Day'], m:['l’or se transmet, de mère en fille','gold, from mother to daughter']}},
-  {id:'peres', rang:2, avant:2, apres:0, img:'rade',
+  {id:'peres', rang:2, avant:2, apres:0,
    d:function(y){ return nieme(y,5,0,1); },
-   t:{h:'Bonne fête des Pères', e:'Happy Father’s Day', n:['Fête des Pères','Father’s Day']}},
+   t:{h:'Bonne fête des Pères', e:'Happy Father’s Day', n:['Fête des Pères','Father’s Day'], m:['l’or se transmet, de père en fils','gold, from father to son']}},
+  /* ── journées internationales (v4.4) : le jour même seulement, ton sobre — un nom, un mot, pas d'offre (sauf l'épargne, où l'or a sa place).
+        jr = journée : pas de vœu la nuit ni à l'aube, et elles passent après les fêtes quand deux affiches se disputent la place. ── */
+  {id:'femmes', rang:3, avant:0, apres:0, jr:1,
+   d:function(y){ return new Date(y,2,8); },
+   t:{h:'Journée internationale des femmes', e:'International Women’s Day', n:['Journée internationale des femmes','International Women’s Day'], m:['à toutes les femmes','to all women']}},
+  {id:'travail', rang:3, avant:0, apres:0, jr:1,
+   d:function(y){ return new Date(y,4,1); },
+   t:{h:'Bonne fête du Travail', e:'International Workers’ Day', n:['Fête du Travail','Labour Day'], m:['le muguet porte bonheur','lily of the valley, for luck']}},
+  {id:'paix', rang:3, avant:0, apres:0, jr:1,
+   d:function(y){ return new Date(y,8,21); },
+   t:{h:'Journée internationale de la paix', e:'International Day of Peace', n:['Journée internationale de la paix','International Day of Peace'], m:['Genève, ville de paix','Geneva, city of peace']}},
+  {id:'epargne', rang:3, avant:0, apres:0, jr:1,
+   d:function(y){ return new Date(y,9,31); },
+   t:{h:'Journée mondiale de l’épargne', e:'World Savings Day', n:['Journée mondiale de l’épargne','World Savings Day'], m:['l’or, l’épargne qui dure','gold, savings that last']}},
+  {id:'hommes', rang:3, avant:0, apres:0, jr:1,
+   d:function(y){ return new Date(y,10,19); },
+   t:{h:'Journée internationale des hommes', e:'International Men’s Day', n:['Journée internationale des hommes','International Men’s Day'], m:['à tous les hommes','to all men']}},
+  {id:'enfance', rang:3, avant:0, apres:0, jr:1,
+   d:function(y){ return new Date(y,10,20); },
+   t:{h:'Journée mondiale de l’enfance', e:'World Children’s Day', n:['Journée mondiale de l’enfance','World Children’s Day'], m:['à tous les enfants du monde','to every child in the world']}},
+  {id:'sida', rang:3, avant:0, apres:0, jr:1,
+   d:function(y){ return new Date(y,11,1); },
+   t:{h:'Journée mondiale de lutte contre le sida', e:'World AIDS Day', n:['Journée mondiale de lutte contre le sida','World AIDS Day'], m:['solidaires','in solidarity']}},
+  {id:'droits', rang:3, avant:0, apres:0, jr:1,
+   d:function(y){ return new Date(y,11,10); },
+   t:{h:'Journée des droits de l’homme', e:'Human Rights Day', n:['Journée des droits de l’homme','Human Rights Day'], m:['libres et égaux en dignité','free and equal in dignity']}},
   /* ── Iran ── */
   {id:'norouz', rang:1, avant:2, apres:2, cd:1, nuit:1, feux:1, heure:1, decor:'petales', embl:'rosace', recit:R_NOROUZ,
    d:function(y){ return jour0(norouzMoment(y)); }, inst:function(D){ return norouzMoment(D.getFullYear()); },
@@ -2108,7 +2135,9 @@ function afficheFill(n){
     h.textContent=X.h; ajuste(h, X.num ? 330 : 214, 44, X.num ? 1500 : 1740);
     e.textContent=X.e; ajuste(e, 80, 40, LJET);
   }
-  if (X.q){ q.className='bi'; q.innerHTML='<i class="l1">'+X.q[0]+'</i><i class="l2">'+X.q[1]+'</i>'; }
+  q.style.fontSize='';
+  if (X.q){ q.className='bi'; q.innerHTML='<i class="l1">'+X.q[0]+'</i><i class="l2">'+X.q[1]+'</i>';
+    q.style.display='inline-grid'; ajuste(q, 46, 34, LJET); q.style.display=''; }      /* la ligne s'arrête avant le Jet d'eau */
   else if (X.l && X.l.length){
     for(i=0;i<X.l.length;i++) s+='<i'+(i===0 ? ' class="on"' : '')+(/[\u0590-\u06FF]/.test(X.l[i]) ? ' dir="rtl"' : '')+'>'+X.l[i]+'</i>';
     q.className='lg'; q.innerHTML=s;
@@ -2361,8 +2390,8 @@ function nightCheck(){
     } else {
       u.textContent='COURS EN DIRECT · LIVE';
       if(dawn){ t.textContent='BONJOUR GENÈVE · OR FIN 999.9'; o.style.display=ferie?'none':'block'; o.textContent='OUVERTURE À '+(day===6?'9H00':'8H30');
-        sg.textContent = X ? X.voeu : "L'or s'éveille · Gold awakens"; }
-      else { t.textContent="OR FIN 999.9 · CHF · L'ONCE"; o.style.display='none'; sg.textContent = X ? X.voeu : "L'or ne dort jamais · Gold never sleeps"; }
+        sg.textContent = (X && !F.f.jr) ? X.voeu : "L'or s'éveille · Gold awakens"; }
+      else { t.textContent="OR FIN 999.9 · CHF · L'ONCE"; o.style.display='none'; sg.textContent = (X && !F.f.jr) ? X.voeu : "L'or ne dort jamais · Gold never sleeps"; }
     }
   } else el.classList.remove('on');
 }
