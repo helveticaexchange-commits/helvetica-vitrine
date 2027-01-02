@@ -156,10 +156,15 @@ body.en .nm .unit .l2{opacity:1}
 .od{position:relative;display:inline-block;width:.64em;height:1em;text-align:center}
 .od .g{position:absolute;left:0;top:0;width:100%;line-height:1;display:block;will-change:transform,opacity}
 .odp{display:inline-block;width:.3em;text-align:center}
-#rates-empty{position:absolute;left:0;right:0;top:46%;text-align:center;font-size:58px;letter-spacing:.18em;color:#e8c078;
-  font-family:Georgia,serif;display:none;text-shadow:0 0 24px rgba(255,190,80,.5)}
+#rates-empty{position:absolute;left:0;right:0;top:300px;text-align:center;display:none;color:#e8c078}
+#rates-empty i{display:block;width:360px;height:3px;margin:0 auto 70px;background:#c9963e}
+#rates-empty b{display:block;font-weight:500;font-size:104px;line-height:1.16;letter-spacing:.02em;color:#ffd76a}
+#rates-empty span{display:block;margin-top:44px;font-family:Georgia,serif;font-size:50px;letter-spacing:.24em;text-transform:uppercase;color:#c9963e}
+#rates-empty u{display:block;width:360px;height:3px;margin:70px auto 0;background:#c9963e}
 body.nodata #rates-empty{display:block}
-body.nodata #rows{opacity:.28}
+body.attente #rates-empty{display:none}
+body.nodata #rows,body.nodata #cols{visibility:hidden}
+body.attente #rows,body.attente #cols{visibility:visible}
 /* ── scène OR & ARGENT ── */
 #sc-gold{align-items:center;justify-content:center;text-align:center}
 .gttl{font-size:96px;letter-spacing:.14em;color:#fff0c0;text-shadow:0 0 50px rgba(255,200,80,.8)}
@@ -577,7 +582,7 @@ body.nodata #sc-night.cd .nt-v,body.nodata #sc-night.cd .nt-u,body.nodata #sc-ni
         <div class="h hs"><span class="l1">Nous vendons</span><span class="l2">We sell</span></div>
       </div>
       <div id="rows"></div>
-      <div id="rates-empty">Cours au comptoir · Rates at the counter</div>
+      <div id="rates-empty"><i></i><b>Cours du jour<br>au comptoir</b><span>Today’s rates at the counter</span><u></u></div>
     </section>
 
     <!-- OR & ARGENT -->
@@ -776,7 +781,9 @@ body.nodata #sc-night.cd .nt-v,body.nodata #sc-night.cd .nt-u,body.nodata #sc-ni
    localStorage : derniers taux (36 h max, toujours horodatés à l'écran), historique du jour,
    photo locale de la grille affichée à 19 h, mémoire d'or. Aucune valeur codée en dur. */
 'use strict';
-var HX_VERSION = '4.4.0';   /* 4.4.0 : journées internationales (femmes, travail, paix, épargne, hommes, enfance, sida, droits de l'homme) · photo de la fête des Pères
+var HX_VERSION = '4.5.1';   /* 4.5.1, 02.01.2027 : les cours restent à l'écran tant que le VPS répond (soir, week-end, férié) · pages or maintenues · annonce sans chiffres refaite
+                               4.5.0, 02.01.2027 : le tour (&tour=N) — une boucle complète, réglée sur la durée que le lecteur donne à la page, avant son autre média
+                               4.4.0 : journées internationales (femmes, travail, paix, épargne, hommes, enfance, sida, droits de l'homme) · photo de la fête des Pères
                                4.3.1 : fêtes musulmanes alignées sur la table officielle Umm al-Qura (41 dates avancées d'un jour, dès 2030)
                                4.3.0, 31.12.2026 : calendrier des fêtes (dates et années calculées) · affiches dans le décor maison ·
                               compte à rebours · récits en photos · page bijoux permanente · feu d'or */
@@ -807,8 +814,8 @@ var TOFF = 0;
 var CFG = {
   pollMs: 120000,                 /* cadence VPS (le rateboard bouge ~ toutes les 3 min) */
   retryMs: [15000, 30000, 60000, 120000],
-  liveMaxMin: 20,                 /* au-delà : « derniers taux » (point creux, heure affichée) */
-  cacheMaxH: 36,                  /* au-delà : pas de taux affichés → « cours au comptoir » */
+  liveMaxMin: 20,                 /* cours inchangés au-delà : « derniers taux » (point creux, jour et heure affichés) — ils restent pleinement lisibles */
+  cacheMaxH: 36,                  /* sans réponse du VPS au-delà : plus de chiffres → « cours du jour au comptoir » */
   hookSec: 8, ratesSec: 22, ratesAgainSec: 18, goldSec: 13, panelSec: 13, msgSec: 10, stampSec: 10,
   photoHour: 19,                  /* photo locale de la grille affichée (référence des flèches) */
   reloadAt: '05:10',              /* rechargement quotidien (mises à jour + hygiène mémoire) */
@@ -822,6 +829,10 @@ var CFG = {
   feuxSec: 80, revMin: 360,       /* feu d'or au passage (Nouvel An, Norouz) · la grande annonce reste jusqu'à la fin de la nuit */
   feuxRappelSec: 240,             /* pendant la grande annonce : une salve de feu d'or toutes les 4 minutes (0 = aucune) */
   filmMaxSec: 45,                 /* assets/film.mp4 : durée maximale tolérée dans la boucle */
+  /* ── le tour (v4.5) : quand le lecteur alterne la page avec un autre média (une vidéo) et lui donne N secondes à chaque passage ── */
+  tourSec: 0,                     /* 0 = boucle sans fin. Le plus simple : &tour=200 dans l'adresse du lecteur (le même nombre que sa « durée ») */
+  tourGardeSec: 5,                /* la boucle finit ce temps-là avant la coupe du lecteur ; la signature reste à l'écran jusqu'à la coupe */
+  tourSursisSec: 20,              /* sans coupe au bout du tour (navigateur, durée du lecteur plus longue) : un nouveau tour commence */
   /* jours fériés genevois : à l'aube de ces jours, pas d'« ouverture à 8h30 » annoncée */
   feries: ['01-01','vendredi-saint','lundi-paques','ascension','lundi-pentecote','08-01','jeune-genevois','12-25','12-31']
 };
@@ -1316,7 +1327,7 @@ function dayKey(d){ d=d||new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth
 var model = null;          /* {fx:{code:{mid,u,a,v}}, all:[[code,midU]], xau, xag (CHF/kg), ts, src} */
 var SRC = 'none';          /* none | cache | live */
 var pend = {};             /* valeurs en attente de confirmation (garde-fou anti-saut) */
-var lastOkAt = 0, failN = 0, pollTimer = null;
+var lastOkAt = 0, failN = 0, pollTimer = null, pollN = 0;
 
 function f4(x){ return (Math.round(x*10000)/10000).toFixed(4); }
 function f2(x){ return (Math.round(x*100)/100).toFixed(2); }
@@ -1405,13 +1416,13 @@ function poll(){
   Promise.all([pBoard, pSpots]).then(function(res){
     applyBoard(res[0].v, res[0].ts);
     applySpots(res[1]);
-    SRC='live'; lastOkAt=Date.now(); failN=0;
+    SRC='live'; lastOkAt=Date.now(); failN=0; pollN++; model.vu=Date.now();
     lsSet('hx_v4_model', {model:model, savedAt:Date.now()});
     recordHistory();
     render(true);
     pollTimer=setTimeout(poll, CFG.pollMs);
   }).catch(function(){
-    failN++;
+    failN++; pollN++;
     if (SRC!=='live'){ if(!loadCache()) render(false); }
     else render(false);
     pollTimer=setTimeout(poll, CFG.retryMs[Math.min(failN, CFG.retryMs.length)-1]);
@@ -1425,11 +1436,17 @@ function loadCache(){
   if(!e2||!(e2.a>0.5&&e2.a<1.5&&e2.v>0.5&&e2.v<1.5)) return false;
   if(!(c.model.xau>50000 && c.model.xau<500000)) c.model.xau=null;
   if(!(c.model.xag>300 && c.model.xag<20000)) c.model.xag=null;
+  if(!c.model.vu) c.model.vu=c.savedAt;
   model=c.model; SRC='cache'; render(false); return true;
 }
-/* âge des données = heure du VPS (si le flux du VPS s'arrête, on le voit aussi) */
+/* Deux horloges (v4.5.1).
+   · L'heure du tableau (model.ts) : quand les cours ont bougé pour la dernière fois. Le soir, le week-end, un jour férié,
+     elle n'avance pas — les cours publiés restent ceux du comptoir. Elle sert d'étiquette (« derniers taux · jeu 17:32 »).
+   · L'heure du contact (model.vu) : la dernière fois que le VPS a répondu. C'est elle qui décide si l'on affiche :
+     tant que le VPS répond, les cours sont à l'écran, pleinement lisibles ; sans nouvelles depuis cacheMaxH, on ne montre plus de chiffres. */
 function dataAge(){ if(!model) return Infinity; var t=new Date(model.ts); if(isNaN(t)) return Infinity; return (Date.now()-TOFF-t)/60000; }
-function goldFresh(){ return !!(model && model.xau && dataAge() < CFG.cacheMaxH*60); }
+function vuAge(){ if(!model) return Infinity; return model.vu ? (Date.now()-model.vu)/60000 : dataAge(); }
+function goldFresh(){ return !!(model && model.xau && vuAge() < CFG.cacheMaxH*60); }
 
 /* ═══════════ HISTORIQUE DU JOUR (fil d'or par devise) ═══════════ */
 var HIST = lsGet('hx_v4_hist') || {day:dayKey(), au:[]};
@@ -1588,19 +1605,20 @@ function buildRows(){
   built=true;
 }
 function setState(){
-  var age = dataAge(), cls='';
-  if (!model) cls='nodata';
-  else if (age > CFG.cacheMaxH*60) cls='nodata';
-  else if (age > CFG.liveMaxMin || SRC!=='live') cls='held';
+  var age = dataAge(), cls='', vide=false;
+  if (!model){ cls = pollN>2 ? 'nodata' : 'nodata attente'; vide=true; }        /* au chargement : on attend le VPS (trois essais) sans rien annoncer */
+  else if (vuAge() > CFG.cacheMaxH*60){ cls='nodata'; vide=true; }              /* plus de nouvelles du VPS depuis un jour et demi */
+  else if (age > CFG.liveMaxMin || SRC!=='live') cls='held';                    /* les cours n'ont pas bougé (soir, week-end, férié) : ils restent lisibles, datés */
   else cls='live';
   var b=document.body;
-  b.className = b.className.replace(/\b(nodata|held|live)\b/g,'').replace(/\s+/g,' ').trim();
+  b.className = b.className.replace(/\b(nodata|held|live|attente)\b/g,'').replace(/\s+/g,' ').trim();
   b.className += (b.className?' ':'')+cls;
   var txt=document.getElementById('livetxt');
-  if (cls==='nodata'){ txt.textContent = model ? 'COURS AU COMPTOIR · RATES AT THE COUNTER' : 'CHARGEMENT · LOADING'; }
+  if (vide){ txt.textContent = (model || pollN>2) ? 'COURS AU COMPTOIR · RATES AT THE COUNTER' : 'CHARGEMENT · LOADING'; }
   else {
     var t=new Date(model.ts), when=hhmm(t);
-    if (dayKey(t)!==dayKey()){ var JJ=['DIM','LUN','MAR','MER','JEU','VEN','SAM']; when=JJ[t.getDay()]+' '+when; }
+    if (dayKey(t)!==dayKey()){ var JJ=['DIM','LUN','MAR','MER','JEU','VEN','SAM'];
+      when = (age > 6*1440 ? ('0'+t.getDate()).slice(-2)+'.'+('0'+(t.getMonth()+1)).slice(-2) : JJ[t.getDay()])+' '+when; }      /* au-delà de six jours : la date */
     txt.textContent = (cls==='live') ? ('TAUX EN DIRECT · LIVE · '+when) : ('DERNIERS TAUX · LAST RATES · '+when);
     var gh=document.getElementById('gold-held'), gp=document.getElementById('gp-held');
     if(gh) gh.textContent = (cls==='held') ? ('DERNIÈRE MISE À JOUR · '+when) : '';
@@ -1668,7 +1686,8 @@ function renderTicker(){
   var parts=[], i, TX;
   for(i=0;i<FL.length && i<2;i++){ FL[i].avant = Date.now() < FL[i].m.getTime(); TX=feteTexte(FL[i]);      /* le vœu des fêtes en cours ouvre le ruban */
     parts.push('<span class="ti"><b>'+TX.tick[0].toUpperCase()+'</b><span>'+TX.tick[1]+'</span></span><span class="tsep">◆</span>'); }
-  if(!model){
+  var ok = !!model && vuAge() <= CFG.cacheMaxH*60;
+  if(!ok){
     parts.push('<span class="ti"><b>HELVETICA EXCHANGE</b><span>GENÈVE</span></span><span class="tsep">◆</span>');
     parts.push('<span class="ti"><b>CHANGE</b><span>70 devises · 70 currencies</span></span><span class="tsep">◆</span>');
     parts.push('<span class="ti"><b>OR & ARGENT</b><span>achat · vente · buy · sell</span></span><span class="tsep">◆</span>');
@@ -1676,8 +1695,8 @@ function renderTicker(){
   }
   if (model && goldFresh()) parts.push('<span class="ti"><b>OR</b><span>'+f2(model.xau/1000)+' CHF/g</span></span><span class="tsep">◆</span>');
   if (model && goldFresh() && model.xag) parts.push('<span class="ti"><b>ARGENT</b><span>'+f2(model.xag/1000)+' CHF/g</span></span><span class="tsep">◆</span>');
-  if(model) for(i=0;i<cryptoTick.length;i++) parts.push('<span class="ti"><b>'+cryptoTick[i][0]+'</b><span>'+swiss(cryptoTick[i][1])+'</span></span><span class="tsep">◆</span>');
-  if(model) for(i=0;i<model.all.length;i++){ var a=model.all[i]; if(!TICK_IN[a[0]]) continue;
+  if(ok) for(i=0;i<cryptoTick.length;i++) parts.push('<span class="ti"><b>'+cryptoTick[i][0]+'</b><span>'+swiss(cryptoTick[i][1])+'</span></span><span class="tsep">◆</span>');
+  if(ok) for(i=0;i<model.all.length;i++){ var a=model.all[i]; if(!TICK_IN[a[0]]) continue;
     parts.push('<span class="ti"><b>'+a[0]+'</b><span>'+f4(a[1])+'</span></span><span class="tsep">◆</span>'); }
   var html=parts.join(''), tick=document.getElementById('tick');
   if (tick.getAttribute('data-h')===html) return;          /* rien n'a changé : on ne casse pas le défilement */
@@ -1887,6 +1906,7 @@ var PANEL='assets/gold-panel.jpg', panelOk=false, DECOR='assets/currency-panel.j
 /* ── récits en photos (plein écran) : un seul lecteur pour deux pages — le récit de la fête en cours et la page BIJOUX.
       Les photos sont de même origine ; une page n'entre dans la boucle que si TOUTES ses photos ont chargé.
       Chaque photo monte par-dessus la précédente (jamais de noir) ; sur l'écran LED, opacité seule. ── */
+var TEMPO = 1;                            /* tempo de la page en cours (mode tour : la boucle s'étire ou se resserre, les récits suivent) */
 var PETIT = LOWFX ? '/s/' : '/';          /* écran LED : les mêmes photos en 640 px (dossier s/), deux fois plus légères en mémoire */
 function Recit(nom, id){ this.nom=nom; this.root=document.getElementById(id); this.T=[]; this.ok=false; this.def=null; this.sec=16; this.id=''; }
 Recit.prototype.charge = function(def, id, tempo){
@@ -1916,7 +1936,7 @@ Recit.prototype.stop = function(){
   setTimeout(function(){ if(cur!==self.nom) self.raz(); }, 1300);       /* une fois la page éteinte : tout revient au départ */
 };
 Recit.prototype.joue = function(){
-  var self=this, d=this.def, r=this.root, f=this.f, i, j;
+  var self=this, d=this.def, r=this.root, f=this.f*(TEMPO||1), i, j;
   for(i=0;i<this.T.length;i++) clearTimeout(this.T[i]); this.T=[];
   if(!d) return;
   var ims=r.querySelectorAll('.rc-imgs img'), ls=r.querySelectorAll('.rc-l'), fins=r.querySelectorAll('.rc-f'), n=ims.length, on='on'+(LOWFX ? '' : ' kb');
@@ -2291,6 +2311,44 @@ function buildSeq(){
   return seq;
 }
 var cyT=null, cyNext=null;
+/* ── LE TOUR (v4.5) ──────────────────────────────────────────────────────────────────────────────────────────
+   Le lecteur alterne cette page avec un autre média (une vidéo) : il lui donne N secondes, la coupe, puis la recharge
+   à son retour — elle repart alors du début. Avec &tour=N dans l'adresse (ou CFG.tourSec), la page sait combien de
+   temps elle a : elle joue un nombre entier de boucles complètes, les étire ou les resserre pour que la dernière
+   finisse juste avant la coupe, et tient la signature jusque-là. La boucle change de longueur avec le calendrier
+   (155 s un jour ordinaire, jusqu'à 233 s quand deux fêtes tombent ensemble) : c'est la page qui s'ajuste.
+   Nombre de boucles : une seule tant qu'il ne faut pas l'étirer de plus de 65 % ; au-delà, une de plus, un peu
+   resserrées (17,5 % au plus). Les pages se partagent l'écart en proportion, chacune avec son plancher.
+   Sans coupe au bout du sursis (page ouverte dans un navigateur, durée du lecteur plus longue) : un nouveau tour. */
+var TOUR = (function(){
+  var q=/[?&]tour=(\d+)/.exec(location.search), n = q ? +q[1] : (CFG.tourSec||0);
+  return (n>=60 && n<=86400) ? n : 0;
+})();
+var TOUR0 = 0, TOURN = 0, TOURK = 1;      /* début du tour (secondes depuis l'ouverture de la page) · boucles qui restent · tempo de la boucle en cours */
+var PAGE0 = (function(){ var t = window.performance && performance.timing && performance.timing.navigationStart; return t ? t+TOFF : Date.now(); })();
+function depuis(){ return (window.performance && performance.now) ? performance.now()/1000 : (Date.now()-PAGE0)/1000; }
+var TOURLO = {rates:.55, recit:.85, bijoux:.85, film:1}, TOURHI = {film:1};      /* jusqu'où une page se resserre ou s'étire (les autres : de ×0,75 à ×2) */
+function tourPlan(seq, reste){
+  var T=0, out=[], i, n, k, cible, libre, fixe, lo, hi, d, encore, passes=0;
+  for(i=0;i<seq.length;i++){ T+=seq[i][1]; out.push([seq[i][0], seq[i][1], seq[i][2], 1, seq[i][1], 0]); }   /* [page, durée, argument, tempo, durée normale, tenue] */
+  n = Math.max(1, Math.floor(reste/T + .35)); cible = reste/n; k = cible/T;
+  if (!(T>0) || cible<30 || k<.5) return {seq:out, n:1, k:1, T:T, ok:false};     /* plus le temps d'une boucle, même resserrée : elle part telle quelle */
+  do {
+    libre=0; fixe=0; encore=false;
+    for(i=0;i<out.length;i++){ if(out[i][5]) fixe+=out[i][1]; else libre+=out[i][4]; }
+    if (!libre) break;
+    k=(cible-fixe)/libre;
+    for(i=0;i<out.length;i++){
+      if (out[i][5]) continue;
+      lo=out[i][4]*(TOURLO[out[i][0]]||.75); hi=out[i][4]*(TOURHI[out[i][0]]||2); d=out[i][4]*k;
+      if (d<lo){ out[i][1]=lo; out[i][5]=1; encore=true; }
+      else if (d>hi){ out[i][1]=hi; out[i][5]=1; encore=true; }
+      else out[i][1]=d;
+    }
+  } while(encore && ++passes<60);
+  for(i=0;i<out.length;i++) out[i][3]=out[i][1]/out[i][4];
+  return {seq:out, n:n, k:cible/T, T:T, ok:true};
+}
 function cycle(){
   /* à chaque tour : les fêtes du moment. Une fête commence ou s'achève → la boucle suit tout de suite, et la vitrine
      se recharge (si le réseau répond) pour changer de décor et de photos. */
@@ -2298,11 +2356,21 @@ function cycle(){
   if (ordre!==FCUR){ FL=L; FCUR=ordre; FKEY=''; nightCheck(); renderTicker(); }
   if (feteCle(L)!==FCLE) rechargeSiEnLigne();
   if (HOLD) return;
-  var seq=buildSeq(), i=0;
+  var seq=buildSeq(), i=0, P, dernier=false;
+  if (TOUR){
+    P=tourPlan(seq, TOUR0+TOUR-CFG.tourGardeSec-depuis());
+    seq=P.seq; TOURN=P.n; TOURK=P.k; dernier=(P.n===1);
+  }
   (function nx(){
-    var s=seq[i%seq.length]; i++;
-    cyNext = (i>=seq.length) ? cycle : nx;
-    cyT = setTimeout(cyNext, s[1]*1000);
+    var s=seq[i%seq.length], att=s[1]; i++;
+    if (i>=seq.length){
+      /* dernière page de la boucle. Si c'est la dernière boucle du tour, la signature reste à l'écran jusqu'à ce que le lecteur
+         passe au média suivant ; sans coupe au bout du sursis, un nouveau tour commence ici même. */
+      if (dernier){ att=Math.max(att, TOUR0+TOUR+CFG.tourSursisSec-depuis()); cyNext=function(){ TOUR0=depuis(); cycle(); }; }
+      else cyNext=cycle;
+    } else cyNext=nx;
+    TEMPO = s[3]||1;
+    cyT = setTimeout(cyNext, att*1000);
     show(s[0], s[2]);
   })();
 }
@@ -2425,6 +2493,7 @@ setTimeout(cycle, 400);
 window.HX = {version:HX_VERSION, model:function(){return model;}, src:function(){return SRC;}, show:show, poll:poll, motion:MO.lib,
   fetes:function(d){ var L=fetesLe(d), o=[], i; for(i=0;i<L.length;i++) o.push({id:L[i].f.id, avant:L[i].avant, jour:dayKey(L[i].D), moment:L[i].m.toString(), debut:dayKey(L[i].debut), fin:L[i].fin.toString()}); return o; },
   seq:function(){ return buildSeq(); }, skip:skipScene, feux:function(sec){ FEUX.tire(sec||20); },
+  tour:function(){ return {tour:TOUR, debut:TOUR0, boucles:TOURN, tempo:TOURK, depuis:depuis()}; }, plan:function(reste){ return tourPlan(buildSeq(), reste); },
   outils:{paques:paques, norouz:norouzMoment, norouzJour:norouzJour, coucher:coucher, hegire:hegire, fetesLe:fetesLe, texte:feteTexte}};
 </script>
 </body>

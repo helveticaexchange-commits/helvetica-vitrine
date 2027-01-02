@@ -5,7 +5,7 @@ Contenu 100 % public : taux déjà publiés sur helveticaexchange.ch. Aucun secr
 ## Versions
 | Dossier | Rôle | URL lecteur LED (576×576) |
 |---|---|---|
-| `v4/` | **Production** — « Horlogerie » (08.10.2026) + calendrier des fêtes v4.3 et journées internationales v4.4 (31.12.2026) | `https://helveticaexchange-commits.github.io/helvetica-vitrine/v4/?px=576` |
+| `v4/` | **Production** — « Horlogerie » (08.10.2026) + calendrier des fêtes v4.3, journées internationales v4.4 (31.12.2026), le tour v4.5 et les cours du week-end v4.5.1 (02.01.2027) | `https://helveticaexchange-commits.github.io/helvetica-vitrine/v4/?px=576` |
 | `v3/` | Ancienne production « Laboratoire » (22.08.2026), conservée pour retour arrière | `…/v3/?px=576` |
 | `v2/` | Variante « Panneau » (21.08.2026) | `…/v2/?px=576` |
 | `index.html` | v1 « LED Edition » (20.08.2026) | `…/?px=576` |
@@ -24,6 +24,64 @@ Contenu 100 % public : taux déjà publiés sur helveticaexchange.ch. Aucun secr
 - **Mouvement** : Motion (moteur vanilla de Framer Motion) auto-hébergé dans `v4/vendor/`, repli CSS automatique.
 - **Hygiène** : `version.json` vérifié toutes les 30 min (rechargement automatique après un déploiement),
   rechargement quotidien 05h10, chien de garde 6 h sans VPS.
+
+## v4.5.1 — les cours restent à l'écran le soir, le week-end et les jours fériés (02.01.2027)
+**Le défaut.** Le samedi 2 janvier 2027, la page des taux était voilée (« Cours au comptoir ») et les pages or avaient
+quitté la boucle. La page jugeait les cours « périmés » d'après l'heure du tableau du VPS (`value.ts`), qui n'avance que
+lorsque les cours bougent : ils n'avaient pas bougé depuis le jeudi 31 décembre à 17 h 32 (jour férié le vendredi), soit
+plus de 36 heures, alors que le VPS répondait normalement et que ces cours étaient bien ceux du comptoir. Par la même
+règle, le voile devait aussi tomber le dimanche, 36 heures après le dernier mouvement du vendredi soir.
+
+**La règle, maintenant : deux horloges.**
+- L'heure du tableau (quand les cours ont bougé pour la dernière fois) ne sert plus que d'étiquette, en bas de l'écran :
+  « TAUX EN DIRECT · 14:32 » quand ils bougent, « DERNIERS TAUX · JEU 17:32 » quand ils n'ont pas bougé depuis 20 minutes
+  (soir, week-end, férié). Au-delà de six jours, la date remplace le jour (« 24.12 17:32 »).
+- L'heure du contact (la dernière réponse du VPS) décide de l'affichage. Tant que le VPS répond, les cours sont à l'écran,
+  pleinement lisibles, et les pages or restent dans la boucle.
+- Sans aucune réponse du VPS depuis 36 heures (`cacheMaxH`), la page ne montre plus de chiffres : une annonce propre,
+  « Cours du jour au comptoir · Today's rates at the counter », sans chiffres estompés derrière, et le ruban ne garde
+  que le nom de la maison. Au chargement, la page attend trois essais (45 s) avant cette annonce.
+
+Contrôles ajoutés au banc d'essai : VPS qui répond avec un tableau vieux de 50 heures et de 9 jours, VPS muet avec une
+mémoire locale de 10 et de 40 heures, VPS muet sans mémoire.
+
+## v4.5 — le tour : la page alternée avec une vidéo dans le lecteur (02.01.2027)
+Dans le lecteur, la page Web a une « Durée (s) de relecture ». À la fin de cette durée le lecteur passe au média suivant
+(la vidéo), puis recharge la page, qui repart du début. Or la boucle n'a pas la même longueur tous les jours :
+
+| Jour | Boucle |
+|---|---|
+| ordinaire | 155 s |
+| une fête ou une journée internationale | 159 s |
+| deux fêtes | 191 s |
+| une fête à récit (Nouvel An, Noël, Norouz, Pâques) | 198 à 201 s |
+| deux fêtes dont une à récit | 230 à 233 s |
+
+Avec une durée fixe, la boucle était donc coupée avant la fin (durée trop courte) ou recommencée puis coupée en route
+(durée trop longue). Le tour règle cela : on dit à la page combien de temps le lecteur lui donne.
+
+**Réglage du lecteur : le même nombre à deux endroits.**
+- Durée (s) de relecture : `200`
+- Adresse : `https://helveticaexchange-commits.github.io/helvetica-vitrine/v4/?px=576&tour=200`
+- Cycle (s) de rafraîchissement : `3600` — plus long que la durée, pour ne jamais recharger la page en cours de boucle.
+
+La page joue alors une boucle complète, de la première page de taux à la signature, étirée ou resserrée pour finir
+5 secondes avant la coupe ; la signature (la médaille) reste à l'écran jusqu'à ce que le lecteur passe à la vidéo.
+
+| `tour` | Jour ordinaire | Fête à récit | Deux fêtes dont une à récit |
+|---|---|---|---|
+| `200` (conseillé) | 1 boucle, 20 % plus posée | 1 boucle, 5 % plus vive | 1 boucle, 19 % plus vive |
+| `300` | 2 boucles, 7 % plus vives | 1 boucle, 45 % plus posée | 1 boucle, 24 % plus posée |
+
+Règle : une seule boucle tant qu'il ne faut pas l'étirer de plus de 65 % ; au-delà une boucle de plus, resserrées de
+17,5 % au plus. Les pages se partagent l'écart en proportion. Planchers : les récits et la page bijoux à 85 % (ils
+suivent le tempo, texte compris), les taux à 55 %, les autres pages à 75 %. Si la boucle est arrêtée (passage de Norouz :
+décompte et feu d'or), elle repart ensuite telle quelle.
+Sans `tour`, rien ne change : boucle sans fin — c'est le réglage à garder quand la page est seule dans le programme
+(durée d'une heure). Sans coupe au bout de 20 s (page ouverte dans un navigateur), un nouveau tour commence.
+Réglages fins dans `CFG` : `tourGardeSec`, `tourSursisSec` ; `tourSec` fixe le tour sans passer par l'adresse.
+Limite : pendant la vidéo, la page n'est pas à l'écran ; un instant précis (minuit du Nouvel An, l'instant de Norouz)
+peut donc tomber pendant la vidéo.
 
 ## v4.3 — calendrier des fêtes, affiches, bijoux (31.12.2026)
 Remplace l'édition Fêtes v4.1 (qui restait affichée du 1er décembre au 6 janvier).
